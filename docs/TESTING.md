@@ -1,0 +1,22 @@
+# Testing
+
+Run checks from the workspace root using the pinned pnpm version.
+
+```sh
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm format:check
+pnpm build
+pnpm test:e2e
+```
+
+The type check includes the result contract, engine and web app. Generated static output and vendor assets are excluded from source checking.
+
+Vitest covers the summary contract, shared engine fixtures, rule configuration, malformed inputs, score boundaries, bounded file policies, inert QR payloads, strict history imports, retention and summary privacy. Accepted and rejected engine cases remain in `resources/test-vectors/analysis.v1.json`. Their expected outputs are maintained independently of the implementation.
+
+Playwright starts the static preview server and runs against the production export. Its default project uses an installed Microsoft Edge browser in a fresh test profile. Install Edge or adapt the channel setting to an installed compatible test browser before running elsewhere. Test state is isolated from personal browser profiles.
+
+Browser scenarios cover all text scanners, history consent and import/export/deletion, analytics, actual local QR/PDF/OCR extraction, unsupported files, cached offline routes and file tools, application-data deletion, cross-tab writes, startup expiry, cancellation, storage failure, keyboard navigation, mobile overflow and automated axe checks. The OCR test also verifies that no IndexedDB database was created. Synthetic input and generated images/PDFs are used throughout.
+
+Build before browser testing whenever application or asset generation changes. Test traces are retained only on failure and are ignored by Git. Screenshots and automated accessibility results provide bounded evidence for the tested pages and browser. Android parity, additional browsers, physical devices, broader manual accessibility testing and model evaluation remain later work.

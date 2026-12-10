@@ -1,0 +1,13 @@
+# Privacy
+
+All seven scanners process user-selected content locally. The app has no account, telemetry, third-party fonts or content-submission endpoint. Public application assets load from the hosting origin.
+
+Submitted text, email fields, decoded QR content and extracted document text remain in browser memory until cleared or navigation releases the page. Selected files are released from the input after extraction. Worker resources are terminated or destroyed after processing. Exported analysis results contain fixed descriptions and metadata.
+
+History is disabled by default. Opt-in history stores up to 200 minimal summaries with configurable retention. LocalStorage contains the theme preference and a versioned history/preferences envelope. Summaries exclude original input, file names, extracted content, free-form explanations and payee information. Summary metadata can still reveal scan topics and activity times to people or extensions with access to the browser profile.
+
+Retention is applied at startup, on focus and while the app is active. Individual scans and complete history can be deleted. JSON imports are strictly validated. JSON and CSV exports contain permitted summary fields only.
+
+Clear application data deletes app preferences and summaries, resets the theme, clears current inputs across open app tabs, removes namespaced Cache Storage entries and unregisters this app's service worker. Browser-managed memory reclamation and copies previously exported by the user are outside this action.
+
+Offline caches contain public app code, pages and optional processing assets. Tesseract's IndexedDB cache is disabled. File-tool preparation downloads about 33 MB of public assets from the app's own origin. No suspicious destination is opened and no payment is initiated during analysis.

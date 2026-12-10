@@ -1,0 +1,32 @@
+{
+  "name": "@scamshield/web",
+  "private": true,
+  "scripts": {
+    "dev": "node ../../scripts/prepare-web-assets.mjs && next dev",
+    "build": "node ../../scripts/prepare-web-assets.mjs && next build && node ../../scripts/finalize-web.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "^16",
+    "react": "^19.2",
+    "react-dom": "^19.2",
+    "lucide-react": "^0.577",
+    "@scamshield/shared-types": "workspace:*",
+    "@scamshield/fraud-engine": "workspace:*",
+    "tesseract.js": "7.0.0",
+    "pdfjs-dist": "6.5.438",
+    "jsqr": "1.4.0",
+    "zod": "^4",
+    "react-hook-form": "^7",
+    "recharts": "3.11.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@tailwindcss/postcss": "^4",
+    "tailwindcss": "^4",
+    "typescript": "~5.9",
+    "@tesseract.js-data/eng": "1.0.0"
+  }
+}

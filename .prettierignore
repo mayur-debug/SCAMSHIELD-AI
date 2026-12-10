@@ -1,0 +1,7 @@
+pnpm-lock.yaml
+apps/web/public/vendor/
+playwright-report/
+test-results/
+.next/
+out/
+next-env.d.ts

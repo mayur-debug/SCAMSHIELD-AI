@@ -1,0 +1,13 @@
+{
+  "name": "@scamshield/shared-types",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./analysis.schema.json": "./analysis.schema.json"
+  },
+  "dependencies": {
+    "ajv": "^8"
+  }
+}

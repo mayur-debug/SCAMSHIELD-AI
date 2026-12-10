@@ -1,0 +1,756 @@
+{
+  "schemaVersion": 1,
+  "engineVersion": "0.2.0",
+  "description": "Synthetic functional examples. These fixtures do not measure detection accuracy.",
+  "vectors": [
+    {
+      "id": "plain-https",
+      "input": {
+        "scanType": "url",
+        "content": "https://example.com"
+      },
+      "expected": {
+        "indicatorIds": [],
+        "score": 0,
+        "category": "low"
+      }
+    },
+    {
+      "id": "bare-host",
+      "input": {
+        "scanType": "url",
+        "content": "example.com/help"
+      },
+      "expected": {
+        "indicatorIds": [],
+        "score": 0,
+        "category": "low"
+      }
+    },
+    {
+      "id": "http-is-limited",
+      "input": {
+        "scanType": "url",
+        "content": "http://example.com"
+      },
+      "expected": {
+        "indicatorIds": ["url-http"],
+        "score": 5,
+        "category": "low"
+      }
+    },
+    {
+      "id": "canonical-ip",
+      "input": {
+        "scanType": "url",
+        "content": "http://192.0.2.1"
+      },
+      "expected": {
+        "indicatorIds": ["url-http", "url-ip-host"],
+        "score": 20,
+        "category": "low"
+      }
+    },
+    {
+      "id": "numeric-ip",
+      "input": {
+        "scanType": "url",
+        "content": "https://3221225985"
+      },
+      "expected": {
+        "indicatorIds": ["url-ip-host"],
+        "score": 15,
+        "category": "low"
+      }
+    },
+    {
+      "id": "hex-ip",
+      "input": {
+        "scanType": "url",
+        "content": "https://0xc0000201"
+      },
+      "expected": {
+        "indicatorIds": ["url-ip-host"],
+        "score": 15,
+        "category": "low"
+      }
+    },
+    {
+      "id": "ipv6",
+      "input": {
+        "scanType": "url",
+        "content": "https://[2001:db8::1]/"
+      },
+      "expected": {
+        "indicatorIds": ["url-ip-host"],
+        "score": 15,
+        "category": "low"
+      }
+    },
+    {
+      "id": "many-labels",
+      "input": {
+        "scanType": "url",
+        "content": "https://one.two.three.example.com"
+      },
+      "expected": {
+        "indicatorIds": ["url-many-labels"],
+        "score": 10,
+        "category": "low"
+      }
+    },
+    {
+      "id": "shortened",
+      "input": {
+        "scanType": "url",
+        "content": "https://bit.ly/example"
+      },
+      "expected": {
+        "indicatorIds": ["url-shortener"],
+        "score": 10,
+        "category": "low"
+      }
+    },
+    {
+      "id": "shortener-suffix-boundary",
+      "input": {
+        "scanType": "url",
+        "content": "https://bit.ly.example"
+      },
+      "expected": {
+        "indicatorIds": [],
+        "score": 0,
+        "category": "low"
+      }
+    },
+    {
+      "id": "sensitive-query",
+      "input": {
+        "scanType": "url",
+        "content": "https://example.com/?%70assword=TEST_SECRET"
+      },
+      "expected": {
+        "indicatorIds": ["url-sensitive-query"],
+        "score": 20,
+        "category": "low"
+      }
+    },
+    {
+      "id": "nested-link",
+      "input": {
+        "scanType": "url",
+        "content": "https://example.com/?next=https://other.example"
+      },
+      "expected": {
+        "indicatorIds": ["url-nested-destination"],
+        "score": 10,
+        "category": "low"
+      }
+    },
+    {
+      "id": "userinfo",
+      "input": {
+        "scanType": "url",
+        "content": "https://paypal.com@evil.example"
+      },
+      "expected": {
+        "indicatorIds": ["url-userinfo"],
+        "score": 20,
+        "category": "low"
+      }
+    },
+    {
+      "id": "brand-subdomain-trick",
+      "input": {
+        "scanType": "url",
+        "content": "https://paypal.com.evil.example"
+      },
+      "expected": {
+        "indicatorIds": ["url-brand-lookalike"],
+        "score": 20,
+        "category": "low"
+      }
+    },
+    {
+      "id": "brand-root-suffix-trick",
+      "input": {
+        "scanType": "url",
+        "content": "https://paypal.com.evil.com"
+      },
+      "expected": {
+        "indicatorIds": ["url-brand-lookalike"],
+        "score": 20,
+        "category": "low"
+      }
+    },
+    {
+      "id": "ascii-brand-lookalike",
+      "input": {
+        "scanType": "url",
+        "content": "https://paypa1.example"
+      },
+      "expected": {
+        "indicatorIds": ["url-brand-lookalike"],
+        "score": 20,
+        "category": "low"
+      }
+    },
+    {
+      "id": "brand-hyphen",
+      "input": {
+        "scanType": "url",
+        "content": "https://paypal-login.example"
+      },
+      "expected": {
+        "indicatorIds": ["url-brand-lookalike"],
+        "score": 20,
+        "category": "low"
+      }
+    },
+    {
+      "id": "brand-boundary",
+      "input": {
+        "scanType": "url",
+        "content": "https://www.paypal.com/"
+      },
+      "expected": {
+        "indicatorIds": [],
+        "score": 0,
+        "category": "low"
+      }
+    },
+    {
+      "id": "brand-trailing-dot",
+      "input": {
+        "scanType": "url",
+        "content": "https://PAYPAL.COM./"
+      },
+      "expected": {
+        "indicatorIds": [],
+        "score": 0,
+        "category": "low"
+      }
+    },
+    {
+      "id": "mixed-script",
+      "input": {
+        "scanType": "url",
+        "content": "https://pаypal.example"
+      },
+      "expected": {
+        "indicatorIds": ["url-punycode", "url-mixed-script"],
+        "score": 30,
+        "category": "moderate"
+      }
+    },
+    {
+      "id": "punycode-only",
+      "input": {
+        "scanType": "url",
+        "content": "https://xn--e1afmkfd.example"
+      },
+      "expected": {
+        "indicatorIds": ["url-punycode"],
+        "score": 10,
+        "category": "low"
+      }
+    },
+    {
+      "id": "encoded-separator",
+      "input": {
+        "scanType": "url",
+        "content": "https://example.com/%2fhelp"
+      },
+      "expected": {
+        "indicatorIds": ["url-encoded"],
+        "score": 5,
+        "category": "low"
+      }
+    },
+    {
+      "id": "hyphenated-host",
+      "input": {
+        "scanType": "url",
+        "content": "https://a-b-c-d.example"
+      },
+      "expected": {
+        "indicatorIds": ["url-structure"],
+        "score": 10,
+        "category": "low"
+      }
+    },
+    {
+      "id": "custom-port",
+      "input": {
+        "scanType": "url",
+        "content": "https://example.com:8443/"
+      },
+      "expected": {
+        "indicatorIds": ["url-structure"],
+        "score": 10,
+        "category": "low"
+      }
+    },
+    {
+      "id": "long-url",
+      "input": {
+        "scanType": "url",
+        "content": "https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "expected": {
+        "indicatorIds": ["url-long"],
+        "score": 5,
+        "category": "low"
+      }
+    },
+    {
+      "id": "plain-message",
+      "input": {
+        "scanType": "message",
+        "content": "Your class starts at 10 tomorrow."
+      },
+      "expected": {
+        "indicatorIds": [],
+        "score": 0,
+        "category": "low"
+      }
+    },
+    {
+      "id": "otp-request",
+      "input": {
+        "scanType": "message",
+        "content": "Please share your OTP immediately."
+      },
+      "expected": {
+        "indicatorIds": ["text-otp-request", "text-urgency"],
+        "score": 50,
+        "category": "moderate"
+      }
+    },
+    {
+      "id": "otp-protection-advice",
+      "input": {
+        "scanType": "message",
+        "content": "Never share your OTP. Do not provide your password."
+      },
+      "expected": {
+        "indicatorIds": [],
+        "score": 0,
+        "category": "low"
+      }
+    },
+    {
+      "id": "indirect-negation",
+      "input": {
+        "scanType": "message",
+        "content": "We will never ask you to share your OTP."
+      },
+      "expected": {
+        "indicatorIds": [],
+        "score": 0,
+        "category": "low"
+      }
+    },
+    {
+      "id": "one-time-password",
+      "input": {
+        "scanType": "message",
+        "content": "Send the one-time password."
+      },
+      "expected": {
+        "indicatorIds": ["text-otp-request"],
+        "score": 40,
+        "category": "moderate"
+      }
+    },
+    {
+      "id": "bank-credentials",
+      "input": {
+        "scanType": "message",
+        "content": "Share your UPI PIN."
+      },
+      "expected": {
+        "indicatorIds": ["text-bank-request"],
+        "score": 40,
+        "category": "moderate"
+      }
+    },
+    {
+      "id": "zero-width",
+      "input": {
+        "scanType": "message",
+        "content": "S​hare your OTP."
+      },
+      "expected": {
+        "indicatorIds": ["text-otp-request"],
+        "score": 40,
+        "category": "moderate"
+      }
+    },
+    {
+      "id": "fullwidth",
+      "input": {
+        "scanType": "message",
+        "content": "Ｓｈａｒｅ your ＯＴＰ."
+      },
+      "expected": {
+        "indicatorIds": ["text-otp-request"],
+        "score": 40,
+        "category": "moderate"
+      }
+    },
+    {
+      "id": "fake-prize",
+      "input": {
+        "scanType": "message",
+        "content": "You have won. Claim your prize and pay now."
+      },
+      "expected": {
+        "indicatorIds": ["text-prize", "text-payment"],
+        "score": 40,
+        "category": "moderate"
+      }
+    },
+    {
+      "id": "investment",
+      "input": {
+        "scanType": "message",
+        "content": "Double your money with guaranteed returns."
+      },
+      "expected": {
+        "indicatorIds": ["text-investment"],
+        "score": 25,
+        "category": "low"
+      }
+    },
+    {
+      "id": "blackmail",
+      "input": {
+        "scanType": "message",
+        "content": "We will leak your photos. Send money immediately."
+      },
+      "expected": {
+        "indicatorIds": ["text-urgency", "text-threat", "text-payment"],
+        "score": 50,
+        "category": "moderate"
+      }
+    },
+    {
+      "id": "score-cap",
+      "input": {
+        "scanType": "message",
+        "content": "Urgent. Share OTP. Send your password. Provide CVV. Pay now."
+      },
+      "expected": {
+        "indicatorIds": [
+          "text-otp-request",
+          "text-password-request",
+          "text-bank-request",
+          "text-urgency",
+          "text-payment"
+        ],
+        "score": 100,
+        "category": "very-high"
+      }
+    },
+    {
+      "id": "repeated-indicators",
+      "input": {
+        "scanType": "message",
+        "content": "Share OTP. Share OTP. https://bit.ly/a https://bit.ly/b"
+      },
+      "expected": {
+        "indicatorIds": ["url-shortener", "text-otp-request"],
+        "score": 50,
+        "category": "moderate"
+      }
+    },
+    {
+      "id": "unreadable-link",
+      "input": {
+        "scanType": "message",
+        "content": "See https://%zz.example"
+      },
+      "expected": {
+        "indicatorIds": ["text-unreadable-link"],
+        "score": 10,
+        "category": "low"
+      }
+    },
+    {
+      "id": "links-with-punctuation",
+      "input": {
+        "scanType": "message",
+        "content": "Visit (http://192.0.2.1/help)."
+      },
+      "expected": {
+        "indicatorIds": ["url-http", "url-ip-host"],
+        "score": 20,
+        "category": "low"
+      }
+    },
+    {
+      "id": "email-reply-mismatch",
+      "input": {
+        "scanType": "email",
+        "content": "The meeting is tomorrow.",
+        "sender": "Recruiter <hello@example.com>",
+        "replyTo": "other@example.com"
+      },
+      "expected": {
+        "indicatorIds": ["email-reply-mismatch"],
+        "score": 15,
+        "category": "low"
+      }
+    },
+    {
+      "id": "email-casefold",
+      "input": {
+        "scanType": "email",
+        "content": "The meeting is tomorrow.",
+        "sender": "Hello@EXAMPLE.COM",
+        "replyTo": "hello@example.com"
+      },
+      "expected": {
+        "indicatorIds": [],
+        "score": 0,
+        "category": "low"
+      }
+    },
+    {
+      "id": "email-claimed-brand",
+      "input": {
+        "scanType": "email",
+        "content": "Your monthly update.",
+        "sender": "PayPal Support <team@help.example>"
+      },
+      "expected": {
+        "indicatorIds": ["email-brand-domain"],
+        "score": 20,
+        "category": "low"
+      }
+    },
+    {
+      "id": "email-attachment",
+      "input": {
+        "scanType": "email",
+        "content": "Open the attachment and enable macros."
+      },
+      "expected": {
+        "indicatorIds": ["text-attachment"],
+        "score": 10,
+        "category": "low"
+      }
+    },
+    {
+      "id": "email-sender-alone",
+      "input": {
+        "scanType": "email",
+        "content": "Hello."
+      },
+      "expected": {
+        "indicatorIds": [],
+        "score": 0,
+        "category": "low"
+      }
+    },
+    {
+      "id": "job-fee-guarantee",
+      "input": {
+        "scanType": "job-offer",
+        "content": "Guaranteed selection. Pay the registration fee immediately."
+      },
+      "expected": {
+        "indicatorIds": [
+          "text-urgency",
+          "text-payment",
+          "job-fee",
+          "job-guaranteed-selection"
+        ],
+        "score": 85,
+        "category": "very-high"
+      }
+    },
+    {
+      "id": "job-training-fee",
+      "input": {
+        "scanType": "job-offer",
+        "content": "Training fee is required."
+      },
+      "expected": {
+        "indicatorIds": ["job-fee"],
+        "score": 30,
+        "category": "moderate"
+      }
+    },
+    {
+      "id": "job-no-fee",
+      "input": {
+        "scanType": "job-offer",
+        "content": "No registration fee. We never ask you to pay any fee."
+      },
+      "expected": {
+        "indicatorIds": [],
+        "score": 0,
+        "category": "low"
+      }
+    },
+    {
+      "id": "job-documents",
+      "input": {
+        "scanType": "job-offer",
+        "content": "Please upload your Aadhaar and passport."
+      },
+      "expected": {
+        "indicatorIds": ["text-identity-request"],
+        "score": 20,
+        "category": "low"
+      }
+    },
+    {
+      "id": "job-salary-threshold",
+      "input": {
+        "scanType": "job-offer",
+        "content": "Salary INR 200000 per month."
+      },
+      "expected": {
+        "indicatorIds": [],
+        "score": 0,
+        "category": "low"
+      }
+    },
+    {
+      "id": "job-high-salary",
+      "input": {
+        "scanType": "job-offer",
+        "content": "Salary Rs. 2,00,001 per month."
+      },
+      "expected": {
+        "indicatorIds": ["job-salary"],
+        "score": 15,
+        "category": "low"
+      }
+    },
+    {
+      "id": "job-recruiter",
+      "input": {
+        "scanType": "job-offer",
+        "content": "Contact jobs@micros0ft-careers.example."
+      },
+      "expected": {
+        "indicatorIds": ["job-recruiter-domain"],
+        "score": 20,
+        "category": "low"
+      }
+    },
+    {
+      "id": "remote-access",
+      "input": {
+        "scanType": "message",
+        "content": "Install AnyDesk and give remote access."
+      },
+      "expected": {
+        "indicatorIds": ["text-remote-access"],
+        "score": 25,
+        "category": "low"
+      }
+    },
+    {
+      "id": "email-local-brand",
+      "input": {
+        "scanType": "email",
+        "content": "Hello.",
+        "sender": "paypal.support@help.example"
+      },
+      "expected": {
+        "indicatorIds": ["email-brand-domain"],
+        "score": 20,
+        "category": "low"
+      }
+    }
+  ],
+  "invalidVectors": [
+    {
+      "id": "unsupported-type",
+      "input": {
+        "scanType": "qr",
+        "content": "hello"
+      },
+      "errorCode": "INVALID_INPUT"
+    },
+    {
+      "id": "unknown-property",
+      "input": {
+        "scanType": "message",
+        "content": "hello",
+        "extra": "value"
+      },
+      "errorCode": "INVALID_INPUT"
+    },
+    {
+      "id": "empty",
+      "input": {
+        "scanType": "message",
+        "content": "  "
+      },
+      "errorCode": "INVALID_INPUT"
+    },
+    {
+      "id": "script-scheme",
+      "input": {
+        "scanType": "url",
+        "content": "javascript:alert(1)"
+      },
+      "errorCode": "UNSUPPORTED_SCHEME"
+    },
+    {
+      "id": "file-scheme",
+      "input": {
+        "scanType": "url",
+        "content": "file:///private"
+      },
+      "errorCode": "UNSUPPORTED_SCHEME"
+    },
+    {
+      "id": "relative-path",
+      "input": {
+        "scanType": "url",
+        "content": "/relative/path"
+      },
+      "errorCode": "INVALID_URL"
+    },
+    {
+      "id": "empty-authority",
+      "input": {
+        "scanType": "url",
+        "content": "https:///evil.example"
+      },
+      "errorCode": "INVALID_URL"
+    },
+    {
+      "id": "malformed-percent-host",
+      "input": {
+        "scanType": "url",
+        "content": "https://%zz.example"
+      },
+      "errorCode": "INVALID_URL"
+    },
+    {
+      "id": "empty-dns-label",
+      "input": {
+        "scanType": "url",
+        "content": "https://example..com"
+      },
+      "errorCode": "INVALID_URL"
+    },
+    {
+      "id": "multi-mailbox",
+      "input": {
+        "scanType": "email",
+        "content": "hello",
+        "sender": "a@example.com,b@example.com"
+      },
+      "errorCode": "INVALID_EMAIL"
+    }
+  ]
+}

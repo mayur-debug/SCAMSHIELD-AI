@@ -1,0 +1,31 @@
+{
+  "name": "scamshield-ai",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @scamshield/web dev",
+    "build": "pnpm --filter @scamshield/web build",
+    "lint": "eslint .",
+    "typecheck": "tsc -p packages/shared-types && tsc -p packages/fraud-engine && tsc -p tests && pnpm --filter @scamshield/web typecheck",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "preview": "node scripts/serve-web.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "eslint": "^9",
+    "eslint-config-next": "^16",
+    "prettier": "^3",
+    "typescript": "~5.9",
+    "vitest": "^4",
+    "@types/node": "^24",
+    "@playwright/test": "1.65.2",
+    "@axe-core/playwright": "4.14.1",
+    "qrcode": "^1.5.4",
+    "@types/qrcode": "^1.5"
+  }
+}

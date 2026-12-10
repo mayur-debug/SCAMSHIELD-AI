@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+coverage/
+apps/web/public/vendor/
+playwright-report/
+test-results/
+.env*
+*.jks
+*.keystore
+local.properties

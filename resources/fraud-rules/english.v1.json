@@ -1,0 +1,523 @@
+{
+  "version": "0.2.0",
+  "language": "en",
+  "indicatorOrder": [
+    "url-http",
+    "url-long",
+    "url-many-labels",
+    "url-ip-host",
+    "url-punycode",
+    "url-mixed-script",
+    "url-shortener",
+    "url-userinfo",
+    "url-encoded",
+    "url-sensitive-query",
+    "url-nested-destination",
+    "url-brand-lookalike",
+    "url-structure",
+    "text-otp-request",
+    "text-password-request",
+    "text-bank-request",
+    "text-urgency",
+    "text-threat",
+    "text-prize",
+    "text-investment",
+    "text-payment",
+    "text-identity-request",
+    "text-attachment",
+    "text-remote-access",
+    "text-unreadable-link",
+    "email-reply-mismatch",
+    "email-brand-domain",
+    "job-fee",
+    "job-guaranteed-selection",
+    "job-salary",
+    "job-recruiter-domain"
+  ],
+  "limits": {
+    "textCharacters": 20000,
+    "urlCharacters": 8192,
+    "emailCharacters": 320,
+    "linksPerText": 20,
+    "mailboxesPerText": 20
+  },
+  "riskBands": [
+    {
+      "maxScore": 25,
+      "category": "low"
+    },
+    {
+      "maxScore": 50,
+      "category": "moderate"
+    },
+    {
+      "maxScore": 75,
+      "category": "high"
+    },
+    {
+      "maxScore": 100,
+      "category": "very-high"
+    }
+  ],
+  "urlFeatures": {
+    "longUrlCharacters": 200,
+    "manyHostLabels": 5,
+    "manyHyphens": 3,
+    "shorteners": [
+      "bit.ly",
+      "tinyurl.com",
+      "t.co",
+      "is.gd",
+      "rb.gy",
+      "ow.ly",
+      "buff.ly"
+    ],
+    "sensitiveQueryKeys": [
+      "password",
+      "passwd",
+      "pwd",
+      "otp",
+      "pin",
+      "cvv",
+      "cardnumber",
+      "accountnumber"
+    ],
+    "brands": [
+      {
+        "name": "paypal",
+        "domains": ["paypal.com"]
+      },
+      {
+        "name": "microsoft",
+        "domains": ["microsoft.com"]
+      },
+      {
+        "name": "google",
+        "domains": ["google.com"]
+      }
+    ],
+    "asciiLookalikes": {
+      "0": "o",
+      "1": "l",
+      "3": "e",
+      "5": "s",
+      "7": "t"
+    }
+  },
+  "textFeatures": {
+    "negationWindowWords": 4,
+    "negations": ["not", "never", "don't", "dont", "avoid", "without", "no"],
+    "salaryInr": {
+      "month": 200000,
+      "week": 50000,
+      "day": 10000
+    }
+  },
+  "actions": {
+    "verify-destination": "Check the destination using an independently found official website or contact. HTTPS alone does not establish legitimacy.",
+    "protect-credentials": "Keep one-time codes, passwords, UPI PINs and banking credentials private. Contact the service through an independently found official channel.",
+    "verify-organization": "Confirm the claim using contact information you find independently of the submitted content.",
+    "pause": "Pause before acting on a pressured request and verify it through a separate trusted channel.",
+    "verify-payment": "Verify the recipient and reason for payment independently before transferring money.",
+    "protect-documents": "Confirm who needs the document and why. Share the minimum necessary information through a verified channel.",
+    "verify-attachment": "Verify the sender and the file through an independent channel before opening it or enabling document features.",
+    "verify-job": "Confirm the vacancy and recruiter through the employer's independently found careers website or contact."
+  },
+  "indicators": {
+    "url-http": {
+      "weight": 5,
+      "severity": "low",
+      "explanation": "The URL uses HTTP. This limits transport protection and does not establish whether the site is fraudulent.",
+      "action": "verify-destination"
+    },
+    "url-long": {
+      "weight": 5,
+      "severity": "low",
+      "explanation": "The URL exceeds the configured length threshold. Long URLs can obscure destinations and also occur in legitimate services.",
+      "action": "verify-destination"
+    },
+    "url-many-labels": {
+      "weight": 10,
+      "severity": "moderate",
+      "explanation": "The hostname has many labels, which can make the controlling domain difficult to recognize.",
+      "action": "verify-destination"
+    },
+    "url-ip-host": {
+      "weight": 15,
+      "severity": "moderate",
+      "explanation": "The destination uses an IP address in place of a named host. Legitimate private and technical services may do this.",
+      "action": "verify-destination"
+    },
+    "url-punycode": {
+      "weight": 10,
+      "severity": "moderate",
+      "explanation": "The hostname contains an internationalized label encoded as Punycode. Check its spelling carefully because lookalikes are possible.",
+      "action": "verify-destination"
+    },
+    "url-mixed-script": {
+      "weight": 20,
+      "severity": "high",
+      "explanation": "The supplied hostname mixes Latin letters with Greek or Cyrillic letters, a possible visual impersonation technique.",
+      "action": "verify-destination"
+    },
+    "url-shortener": {
+      "weight": 10,
+      "severity": "moderate",
+      "explanation": "The host matches a bundled URL-shortening service. The final destination is hidden and has not been resolved.",
+      "action": "verify-destination"
+    },
+    "url-userinfo": {
+      "weight": 20,
+      "severity": "high",
+      "explanation": "The URL includes a username or password before the destination. This syntax can conceal the actual host.",
+      "action": "verify-destination"
+    },
+    "url-encoded": {
+      "weight": 5,
+      "severity": "low",
+      "explanation": "The URL contains structural or repeated percent encoding. Encoding can conceal content and also has legitimate uses.",
+      "action": "verify-destination"
+    },
+    "url-sensitive-query": {
+      "weight": 20,
+      "severity": "high",
+      "explanation": "A query parameter is named for a credential or sensitive financial field. Avoid putting secrets in links.",
+      "action": "protect-credentials"
+    },
+    "url-nested-destination": {
+      "weight": 10,
+      "severity": "moderate",
+      "explanation": "A query parameter contains another web destination. Its relationship to the outer host has not been checked.",
+      "action": "verify-destination"
+    },
+    "url-brand-lookalike": {
+      "weight": 20,
+      "severity": "high",
+      "explanation": "A configured brand name or a limited ASCII lookalike appears outside that brand's small reference-domain list. Authorized third-party services can also match.",
+      "action": "verify-organization"
+    },
+    "url-structure": {
+      "weight": 10,
+      "severity": "moderate",
+      "explanation": "The hostname uses several hyphens or the URL uses an unusual port. Verify the destination independently.",
+      "action": "verify-destination"
+    },
+    "text-otp-request": {
+      "weight": 40,
+      "severity": "very-high",
+      "explanation": "The text appears to request a one-time code. Sharing a code can let someone approve a login or transaction.",
+      "action": "protect-credentials"
+    },
+    "text-password-request": {
+      "weight": 40,
+      "severity": "very-high",
+      "explanation": "The text appears to request a password or login credentials.",
+      "action": "protect-credentials"
+    },
+    "text-bank-request": {
+      "weight": 40,
+      "severity": "very-high",
+      "explanation": "The text appears to request sensitive banking or card details, such as a UPI PIN or CVV.",
+      "action": "protect-credentials"
+    },
+    "text-urgency": {
+      "weight": 10,
+      "severity": "moderate",
+      "explanation": "The text uses urgency or a short deadline, which can pressure a recipient into acting without verification.",
+      "action": "pause"
+    },
+    "text-threat": {
+      "weight": 20,
+      "severity": "high",
+      "explanation": "The text includes a threat or a commonly used coercive claim. The engine cannot establish whether the claim is genuine.",
+      "action": "verify-organization"
+    },
+    "text-prize": {
+      "weight": 20,
+      "severity": "moderate",
+      "explanation": "The text uses prize or lottery-claim language. Verify eligibility and the organizer independently.",
+      "action": "verify-organization"
+    },
+    "text-investment": {
+      "weight": 25,
+      "severity": "high",
+      "explanation": "The text promises guaranteed returns or unusually easy profits. Such claims require independent verification.",
+      "action": "verify-organization"
+    },
+    "text-payment": {
+      "weight": 20,
+      "severity": "high",
+      "explanation": "The text requests a payment or transfer. Check the recipient and purpose through an independent channel.",
+      "action": "verify-payment"
+    },
+    "text-identity-request": {
+      "weight": 20,
+      "severity": "high",
+      "explanation": "The text appears to request identity documents or a bank statement. Legitimate onboarding can also require documents.",
+      "action": "protect-documents"
+    },
+    "text-attachment": {
+      "weight": 10,
+      "severity": "moderate",
+      "explanation": "The text asks you to open an attachment, download a file or enable document features. The attachment itself has not been inspected.",
+      "action": "verify-attachment"
+    },
+    "text-remote-access": {
+      "weight": 25,
+      "severity": "high",
+      "explanation": "The text asks for remote-access software or access to a device. Independently verify the request before granting access.",
+      "action": "verify-organization"
+    },
+    "text-unreadable-link": {
+      "weight": 10,
+      "severity": "moderate",
+      "explanation": "At least one extracted web link could not be parsed within the engine's limits.",
+      "action": "verify-destination"
+    },
+    "email-reply-mismatch": {
+      "weight": 15,
+      "severity": "moderate",
+      "explanation": "The supplied sender and reply-to mailboxes differ. Forwarding and support workflows can also cause this.",
+      "action": "verify-organization"
+    },
+    "email-brand-domain": {
+      "weight": 20,
+      "severity": "high",
+      "explanation": "The supplied sender name or mailbox references a configured brand outside its reference-domain list. This is a limited impersonation heuristic.",
+      "action": "verify-organization"
+    },
+    "job-fee": {
+      "weight": 30,
+      "severity": "high",
+      "explanation": "The offer mentions a registration fee, training fee or deposit. Verify the employer and the reason for any charge independently.",
+      "action": "verify-job"
+    },
+    "job-guaranteed-selection": {
+      "weight": 25,
+      "severity": "high",
+      "explanation": "The offer claims guaranteed selection or selection without an interview.",
+      "action": "verify-job"
+    },
+    "job-salary": {
+      "weight": 15,
+      "severity": "moderate",
+      "explanation": "A stated INR pay amount exceeds a starter heuristic threshold. Legitimate roles may exceed it, so verify the role and pay terms.",
+      "action": "verify-job"
+    },
+    "job-recruiter-domain": {
+      "weight": 20,
+      "severity": "high",
+      "explanation": "A recruiter email in the offer uses a configured brand name or lookalike outside its reference-domain list.",
+      "action": "verify-job"
+    }
+  },
+  "patterns": [
+    {
+      "id": "text-otp-request",
+      "scanTypes": ["message", "email", "job-offer"],
+      "kind": "request",
+      "verbs": [
+        "send",
+        "share",
+        "provide",
+        "enter",
+        "submit",
+        "confirm",
+        "tell",
+        "reply with",
+        "verify",
+        "upload"
+      ],
+      "targets": [
+        "otp",
+        "one time password",
+        "one time code",
+        "verification code"
+      ],
+      "maxGapWords": 6
+    },
+    {
+      "id": "text-password-request",
+      "scanTypes": ["message", "email", "job-offer"],
+      "kind": "request",
+      "verbs": [
+        "send",
+        "share",
+        "provide",
+        "enter",
+        "submit",
+        "confirm",
+        "tell",
+        "reply with",
+        "verify",
+        "upload"
+      ],
+      "targets": ["password", "login credentials"],
+      "maxGapWords": 6
+    },
+    {
+      "id": "text-bank-request",
+      "scanTypes": ["message", "email", "job-offer"],
+      "kind": "request",
+      "verbs": [
+        "send",
+        "share",
+        "provide",
+        "enter",
+        "submit",
+        "confirm",
+        "tell",
+        "reply with",
+        "verify",
+        "upload"
+      ],
+      "targets": [
+        "upi pin",
+        "banking credentials",
+        "bank account details",
+        "cvv",
+        "card number",
+        "account number"
+      ],
+      "maxGapWords": 6
+    },
+    {
+      "id": "text-urgency",
+      "scanTypes": ["message", "email", "job-offer"],
+      "kind": "phrase",
+      "phrases": [
+        "urgent",
+        "immediately",
+        "act now",
+        "within 10 minutes",
+        "today only"
+      ]
+    },
+    {
+      "id": "text-threat",
+      "scanTypes": ["message", "email", "job-offer"],
+      "kind": "phrase",
+      "phrases": [
+        "legal action",
+        "you will be arrested",
+        "arrest warrant",
+        "digital arrest",
+        "leak your photos",
+        "publish your photos",
+        "account will be blocked",
+        "account suspended"
+      ]
+    },
+    {
+      "id": "text-prize",
+      "scanTypes": ["message", "email", "job-offer"],
+      "kind": "phrase",
+      "phrases": [
+        "you have won",
+        "claim your prize",
+        "lottery winner",
+        "lucky winner"
+      ]
+    },
+    {
+      "id": "text-investment",
+      "scanTypes": ["message", "email", "job-offer"],
+      "kind": "phrase",
+      "phrases": [
+        "guaranteed returns",
+        "risk free investment",
+        "double your money",
+        "guaranteed profit"
+      ]
+    },
+    {
+      "id": "text-payment",
+      "scanTypes": ["message", "email", "job-offer"],
+      "kind": "request",
+      "verbs": ["pay", "transfer", "send", "deposit"],
+      "targets": ["money", "fee", "funds", "rupees", "payment"],
+      "maxGapWords": 6
+    },
+    {
+      "id": "text-payment",
+      "scanTypes": ["message", "email", "job-offer"],
+      "kind": "phrase",
+      "phrases": ["pay now", "make a payment", "scan to pay"]
+    },
+    {
+      "id": "text-identity-request",
+      "scanTypes": ["message", "email", "job-offer"],
+      "kind": "request",
+      "verbs": [
+        "send",
+        "share",
+        "provide",
+        "enter",
+        "submit",
+        "confirm",
+        "tell",
+        "reply with",
+        "verify",
+        "upload"
+      ],
+      "targets": [
+        "aadhaar",
+        "aadhar",
+        "pan card",
+        "passport",
+        "bank statement",
+        "identity documents",
+        "id proof"
+      ],
+      "maxGapWords": 6
+    },
+    {
+      "id": "text-attachment",
+      "scanTypes": ["message", "email", "job-offer"],
+      "kind": "phrase",
+      "phrases": [
+        "open the attachment",
+        "open attachment",
+        "download the attachment",
+        "enable macros",
+        "enable editing"
+      ]
+    },
+    {
+      "id": "text-remote-access",
+      "scanTypes": ["message", "email", "job-offer"],
+      "kind": "phrase",
+      "phrases": [
+        "install anydesk",
+        "install teamviewer",
+        "give remote access",
+        "allow remote access"
+      ]
+    },
+    {
+      "id": "job-fee",
+      "scanTypes": ["job-offer"],
+      "kind": "phrase",
+      "phrases": [
+        "registration fee",
+        "training fee",
+        "security deposit",
+        "refundable deposit",
+        "processing fee",
+        "application fee"
+      ]
+    },
+    {
+      "id": "job-guaranteed-selection",
+      "scanTypes": ["job-offer"],
+      "kind": "phrase",
+      "phrases": [
+        "guaranteed selection",
+        "guaranteed job",
+        "guaranteed internship",
+        "no interview required",
+        "selected without interview"
+      ]
+    }
+  ]
+}

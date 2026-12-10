@@ -1,0 +1,368 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ScamShield English rule specification v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "language",
+    "indicatorOrder",
+    "limits",
+    "riskBands",
+    "urlFeatures",
+    "textFeatures",
+    "actions",
+    "indicators",
+    "patterns"
+  ],
+  "properties": {
+    "indicatorOrder": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$" }
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "language": {
+      "const": "en"
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "textCharacters",
+        "urlCharacters",
+        "emailCharacters",
+        "linksPerText",
+        "mailboxesPerText"
+      ],
+      "properties": {
+        "textCharacters": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20000
+        },
+        "urlCharacters": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8192
+        },
+        "emailCharacters": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 320
+        },
+        "linksPerText": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "mailboxesPerText": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        }
+      }
+    },
+    "riskBands": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["maxScore", "category"],
+        "properties": {
+          "maxScore": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "category": {
+            "enum": ["low", "moderate", "high", "very-high"]
+          }
+        }
+      }
+    },
+    "urlFeatures": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "longUrlCharacters",
+        "manyHostLabels",
+        "manyHyphens",
+        "shorteners",
+        "sensitiveQueryKeys",
+        "brands",
+        "asciiLookalikes"
+      ],
+      "properties": {
+        "longUrlCharacters": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8192
+        },
+        "manyHostLabels": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 10
+        },
+        "manyHyphens": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "shorteners": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 50,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          }
+        },
+        "sensitiveQueryKeys": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 50,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          }
+        },
+        "brands": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "domains"],
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[a-z]+$"
+              },
+              "domains": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 50,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9-]+(?:\\.[a-z0-9-]+)+$"
+                }
+              }
+            }
+          }
+        },
+        "asciiLookalikes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[a-z]$"
+          },
+          "propertyNames": {
+            "pattern": "^[0-9]$"
+          },
+          "minProperties": 1
+        }
+      }
+    },
+    "textFeatures": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["negationWindowWords", "negations", "salaryInr"],
+      "properties": {
+        "negationWindowWords": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "negations": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 50,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          }
+        },
+        "salaryInr": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["month", "week", "day"],
+          "properties": {
+            "month": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "week": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "day": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    },
+    "actions": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 50,
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000
+      }
+    },
+    "indicators": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 100,
+      "propertyNames": {
+        "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["weight", "severity", "explanation", "action"],
+        "properties": {
+          "weight": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "severity": {
+            "enum": ["low", "moderate", "high", "very-high"]
+          },
+          "explanation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "action": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        }
+      }
+    },
+    "patterns": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "scanTypes", "kind", "phrases"],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "scanTypes": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 50,
+                "uniqueItems": true,
+                "items": {
+                  "enum": ["message", "email", "job-offer"]
+                }
+              },
+              "kind": {
+                "const": "phrase"
+              },
+              "phrases": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 50,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                }
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "scanTypes",
+              "kind",
+              "verbs",
+              "targets",
+              "maxGapWords"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "scanTypes": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 50,
+                "uniqueItems": true,
+                "items": {
+                  "enum": ["message", "email", "job-offer"]
+                }
+              },
+              "kind": {
+                "const": "request"
+              },
+              "verbs": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 50,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                }
+              },
+              "targets": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 50,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120
+                }
+              },
+              "maxGapWords": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

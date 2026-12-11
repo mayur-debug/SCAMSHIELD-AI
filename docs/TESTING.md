@@ -1,5 +1,7 @@
 # Testing
 
+Android checks use `.\scripts\android.ps1 :engine:test :app:testDebugUnitTest :app:lintDebug :app:assembleDebug`. Kotlin tests consume the same versioned accepted/rejected vectors as TypeScript and verify summary import, retention and content exclusion. Instrumentation tests cover the Android ICU adapter, manifest permissions, Keystore storage, bundled OCR/QR, isolated PDFs and Compose scan/history flows. Run `.\scripts\android.ps1 :app:connectedDebugAndroidTest` with a dedicated API 35+ device running. See [Android setup](ANDROID_ARCHITECTURE.md) and [actual results](PROGRESS.md).
+
 Run checks from the workspace root using the pinned pnpm version.
 
 ```sh
@@ -19,4 +21,4 @@ Playwright starts the static preview server and runs against the production expo
 
 Browser scenarios cover all text scanners, history consent and import/export/deletion, analytics, actual local QR/PDF/OCR extraction, unsupported files, cached offline routes and file tools, application-data deletion, cross-tab writes, startup expiry, cancellation, storage failure, keyboard navigation, mobile overflow and automated axe checks. The OCR test also verifies that no IndexedDB database was created. Synthetic input and generated images/PDFs are used throughout.
 
-Build before browser testing whenever application or asset generation changes. Test traces are retained only on failure and are ignored by Git. Screenshots and automated accessibility results provide bounded evidence for the tested pages and browser. Android parity, additional browsers, physical devices, broader manual accessibility testing and model evaluation remain later work.
+Build before browser testing whenever application or asset generation changes. Test traces are retained only on failure and are ignored by Git. Screenshots and automated accessibility results provide bounded evidence for the tested pages and browser. Additional browsers, physical devices, broader manual accessibility testing and model evaluation remain later work.

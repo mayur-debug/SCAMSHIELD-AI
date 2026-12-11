@@ -2,7 +2,7 @@
 
 **Detect Scams. Protect Privacy. Stay Secure.**
 
-The Phase 3 web MVP checks URLs, messages, emails, recruitment offers, selected screenshots, QR images and selectable-text PDFs locally. It provides explainable heuristic results, optional summary history, personal analytics, privacy controls and offline caching. Detection currently uses English rules.
+The web MVP checks URLs, messages, emails, recruitment offers, selected screenshots, QR images and selectable-text PDFs locally. The native Android MVP adds CameraX QR scanning, bundled English OCR, isolated PDF processing and share-to-app input. Both provide explainable heuristic results, optional summary history, personal analytics and privacy controls. Detection currently uses English rules.
 
 ## Run locally
 
@@ -29,6 +29,7 @@ The build writes static output to `apps/web/out`. Run `pnpm preview` and open [t
 ## Project guides
 
 - [Architecture](docs/ARCHITECTURE.md)
+- [Android setup, APK and architecture](docs/ANDROID_ARCHITECTURE.md)
 - [Roadmap and current status](docs/ROADMAP.md)
 - [Progress and verification](docs/PROGRESS.md)
 - [Fraud engine API and algorithms](docs/FRAUD_ENGINE.md)

@@ -11,3 +11,7 @@ test-results/
 *.jks
 *.keystore
 local.properties
+.toolchains/
+apps/android/.gradle/
+apps/android/**/build/
+apps/android/.kotlin/

@@ -1,5 +1,7 @@
 # Privacy
 
+The following sections describe the web app. Native Android has the same default-off summary policy and adds Keystore encryption, disabled backups and an application manifest without network permissions. It accepts manually shared content and document-picker grants, and requests camera permission only for QR capture. Original inputs remain in memory; temporary PDFs are deleted after processing. See [Android storage and processing boundaries](ANDROID_ARCHITECTURE.md).
+
 All seven scanners process user-selected content locally. The app has no account, telemetry, third-party fonts or content-submission endpoint. Public application assets load from the hosting origin.
 
 Submitted text, email fields, decoded QR content and extracted document text remain in browser memory until cleared or navigation releases the page. Selected files are released from the input after extraction. Worker resources are terminated or destroyed after processing. Exported analysis results contain fixed descriptions and metadata.

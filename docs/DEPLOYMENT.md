@@ -1,5 +1,7 @@
 # Deployment
 
+Native APK build and USB installation commands are in [the Android guide](ANDROID_ARCHITECTURE.md). The debug APK is for local testing. Release signing credentials, store preparation and publication are separate tasks; no signing secret is committed.
+
 Use Node.js 24 and pnpm 11.25.0. Run these commands at the workspace root.
 
 ```sh

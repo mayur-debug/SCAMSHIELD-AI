@@ -6,10 +6,10 @@ Phrase and request matching can misread quotations, safety advice, indirect requ
 
 Email fields are user-supplied. Full headers, sender authentication, live domain ownership, reputation and redirects are outside current checks. Recruitment rules cannot authenticate employers, and the INR salary thresholds can match legitimate offers.
 
-File processing supports user-selected PNG/JPEG images and selectable-text PDFs within the documented limits. QR scanning reads one image code. Camera scanning is scheduled for native Android. OCR confidence describes text recognition and requires human review. Image-only PDFs, password-protected PDFs and unsupported encodings are reported as unreadable or unsupported. Browser-managed decoder allocations have no hard per-task heap cap.
+File processing supports user-selected PNG/JPEG images and selectable-text PDFs within the documented limits. QR scanning reads one image code. Native Android adds CameraX scanning and English OCR for image-only PDFs. OCR confidence describes text recognition and requires human review. Image-only PDFs, password-protected PDFs and unsupported encodings are reported as unreadable or unsupported. Browser-managed decoder allocations have no hard per-task heap cap.
 
 Offline access requires the production app cache to finish while connected. File tools need a separate preparation download of about 33 MB. Browser eviction can remove caches. Web Locks support is required for saving history. LocalStorage is accessible within the browser profile, and retention deletion runs only while the app is active or opening.
 
 Browser verification currently covers desktop Microsoft Edge and its narrow viewport, with automated axe checks on selected flows. Additional browser engines, actual mobile devices, operating-system PWA installation, full manual accessibility review and adversarial file evaluation remain unverified.
 
-Native Android, the browser extension, trained fraud models, multilingual detection and evaluation, signed rule updates and a conversational offline assistant remain later phases.
+Android API 26–34 uses PDF page OCR and cannot extract embedded links. Physical camera behavior, older Android devices, full manual accessibility and adversarial file testing require further validation. The browser extension, trained fraud models, multilingual detection, signed updates and a conversational offline assistant remain later phases.

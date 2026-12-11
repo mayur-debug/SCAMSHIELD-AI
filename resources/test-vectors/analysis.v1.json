@@ -667,6 +667,54 @@
         "score": 20,
         "category": "low"
       }
+    },
+    {
+      "id": "nonbreaking-space-after-link",
+      "input": {
+        "scanType": "message",
+        "content": "https://example.com Share your OTP"
+      },
+      "expected": {
+        "indicatorIds": ["text-otp-request"],
+        "score": 40,
+        "category": "moderate"
+      }
+    },
+    {
+      "id": "pdf-style-line-separator-in-salary",
+      "input": {
+        "scanType": "job-offer",
+        "content": "INR 500000 per month"
+      },
+      "expected": {
+        "indicatorIds": ["job-salary"],
+        "score": 15,
+        "category": "low"
+      }
+    },
+    {
+      "id": "malformed-percent-in-url-path",
+      "input": {
+        "scanType": "url",
+        "content": "https://example.com/bad%path?q=%zz"
+      },
+      "expected": {
+        "indicatorIds": [],
+        "score": 0,
+        "category": "low"
+      }
+    },
+    {
+      "id": "percent-encoded-host",
+      "input": {
+        "scanType": "url",
+        "content": "https://%65xample.com"
+      },
+      "expected": {
+        "indicatorIds": [],
+        "score": 0,
+        "category": "low"
+      }
     }
   ],
   "invalidVectors": [

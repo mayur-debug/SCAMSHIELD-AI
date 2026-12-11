@@ -1,5 +1,13 @@
 # Decisions
 
+## Android isolates PDF parsing
+
+An isolated service receives only a read-only PDF descriptor and exchanges bounded text or rendered-page pipes. Timeouts and cancellation terminate that process. API 35+ supplies native text/link extraction; earlier devices and image-only pages use bundled English OCR. This avoids shipping another general PDF parser in the main process. Device testing remains necessary across supported versions.
+
+## Android uses manual injection and encrypted files
+
+The application owns one engine, processor and repository. ViewModels expose StateFlow; a repository mutex and atomic file writes serialize summary updates. Preferences use DataStore and AES-256-GCM history uses an Android Keystore key. This satisfies the no-database constraint without adding Hilt or a background scheduler for the small Phase 4 dependency graph. Models and optional updates belong to later phases.
+
 ## Phase 2 uses one engine package
 
 `packages/fraud-engine` contains input validation, URL features, English text rules and scoring in separate modules. Keeping them in one package reduces workspace configuration while providing a single API for the future web and extension integrations.

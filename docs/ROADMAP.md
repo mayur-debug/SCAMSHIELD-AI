@@ -3,7 +3,7 @@
 1. **Foundation — completed** — static web shell, navigation, scanner previews, portable result contract and local checks.
 2. **Core detection — implemented** — English URL, message, email and job offer rules, bounded input handling, weighted scoring, explanations and cross-platform fixtures. The engine is independent of React.
 3. **Web MVP — implemented** — connected scanners, local image QR/OCR and selectable-text PDF processing, opt-in history and analytics, privacy controls, install metadata and offline caches.
-4. **Android MVP** — Kotlin and Compose, local processing and files, share intents, camera and scoring parity.
+4. **Android MVP — implemented** — Kotlin/Compose navigation and seven scanners, shared-rule parity, bundled OCR/QR, isolated PDF processing, share review and encrypted opt-in summaries. Validated on an API 35 emulator; physical devices and older OS coverage remain pending.
 5. **Machine learning** — licensed datasets, leakage-aware evaluation, ONNX export and client integration.
 6. **Browser extension** — Manifest V3, user-initiated URL scans and minimal permissions.
 7. **Advanced features** — multilingual rules, template-based guidance and signed offline rule updates.

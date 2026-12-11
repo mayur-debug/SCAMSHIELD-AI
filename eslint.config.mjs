@@ -6,6 +6,9 @@ export default defineConfig([
   ...nextTypes,
   { settings: { next: { rootDir: "apps/web/" } } },
   globalIgnores([
+    ".toolchains/**",
+    "apps/android/**/build/**",
+    "apps/android/.gradle/**",
     "**/.next/**",
     "**/out/**",
     "**/next-env.d.ts",

@@ -1,0 +1,152 @@
+{
+  "dataset": "phiusiil",
+  "task": "url-phishing",
+  "modelVersion": "0.5.0",
+  "featureVersion": "1.0.0",
+  "cleaning": {
+    "sourceRows": 235795,
+    "duplicateRows": 1105,
+    "rejectedRows": 10,
+    "conflictingIdentitiesRemoved": 1,
+    "retainedRows": 234679
+  },
+  "split": {
+    "seed": 20261211,
+    "method": "10 stratified group folds, 7 train / 1 validation / 2 test",
+    "groupOverlap": 0,
+    "partitions": {
+      "train": {
+        "rows": 164275,
+        "negative": 94394,
+        "positive": 69881,
+        "groups": 138320,
+        "membershipSha256": "bfd66055d98042ef1c9b68d89b64bc23f87ac436e2e39433c6b8d09cc0e70709"
+      },
+      "validation": {
+        "rows": 23468,
+        "negative": 13485,
+        "positive": 9983,
+        "groups": 19795,
+        "membershipSha256": "109789dacbbb45745d82b54ed596b666bdad3d8558622b86bd5382c02d55f5f4"
+      },
+      "test": {
+        "rows": 46936,
+        "negative": 26970,
+        "positive": 19966,
+        "groups": 39588,
+        "membershipSha256": "56ac9c70c597073cf5e79162862c8784c9fd31e7f66bd1b6817e80ac70f545e4"
+      }
+    }
+  },
+  "selected": "random-forest",
+  "selection": "Highest validation F1 under FPR <= 0.03, two-MiB model budget and Python/ONNX parity. Test was evaluated only after selection.",
+  "candidates": {
+    "logistic-regression": {
+      "trainingSeconds": 0.452390500002366,
+      "onnxBytes": 777,
+      "maxExportDifference": 3.2782554626464844e-7,
+      "threshold": 0.4500000000000001,
+      "validation": {
+        "samples": 23468,
+        "accuracy": 0.9939065962161241,
+        "precision": 0.9992896285772275,
+        "recall": 0.9863768406290694,
+        "f1": 0.9927912486767152,
+        "falsePositiveRate": 0.0005190952910641453,
+        "falseNegativeRate": 0.013623159370930582,
+        "confusionMatrix": [
+          [13478, 7],
+          [136, 9847]
+        ],
+        "rocAuc": 0.9954831519107139,
+        "averagePrecision": 0.9966851241751349
+      }
+    },
+    "decision-tree": {
+      "trainingSeconds": 0.9383047000010265,
+      "onnxBytes": 3692,
+      "maxExportDifference": 2.075634297771245e-8,
+      "threshold": 0.4500000000000001,
+      "validation": {
+        "samples": 23468,
+        "accuracy": 0.9955258223964547,
+        "precision": 0.999090541632983,
+        "recall": 0.9903836522087549,
+        "f1": 0.9947180441672117,
+        "falsePositiveRate": 0.0006674082313681868,
+        "falseNegativeRate": 0.009616347791245117,
+        "confusionMatrix": [
+          [13476, 9],
+          [96, 9887]
+        ],
+        "rocAuc": 0.9970804427593651,
+        "averagePrecision": 0.9969785776785527
+      }
+    },
+    "random-forest": {
+      "trainingSeconds": 8.303006699999969,
+      "onnxBytes": 218439,
+      "maxExportDifference": 4.2726144899862817e-7,
+      "threshold": 0.3500000000000001,
+      "validation": {
+        "samples": 23468,
+        "accuracy": 0.9959093233339015,
+        "precision": 0.9990913679959617,
+        "recall": 0.9912851848141842,
+        "f1": 0.995172968624296,
+        "falsePositiveRate": 0.0006674082313681868,
+        "falseNegativeRate": 0.008714815185815888,
+        "confusionMatrix": [
+          [13476, 9],
+          [87, 9896]
+        ],
+        "rocAuc": 0.9976694826886093,
+        "averagePrecision": 0.9980580787270448
+      }
+    }
+  },
+  "test": {
+    "samples": 46936,
+    "accuracy": 0.9956323504346344,
+    "precision": 0.9987884295017416,
+    "recall": 0.9909345888009616,
+    "f1": 0.9948460087994971,
+    "falsePositiveRate": 0.0008898776418242492,
+    "falseNegativeRate": 0.009065411199038365,
+    "confusionMatrix": [
+      [26946, 24],
+      [181, 19785]
+    ],
+    "rocAuc": 0.9978297505091246,
+    "averagePrecision": 0.9981971996435323
+  },
+  "dummyAlwaysNegativeAccuracy": 0.5746122379410261,
+  "performance": {
+    "runtime": "onnxruntime CPU 1.31.1",
+    "environment": "Windows AMD64",
+    "batchSize": 1,
+    "coldSessionLoadMs": 9.396400004334282,
+    "warmSamples": 50,
+    "warmP50Ms": 0.02099999983329326,
+    "warmP95Ms": 0.024889999622246247,
+    "rssBeforeSessionBytes": 216166400,
+    "rssAfterSessionBytes": 216383488,
+    "memoryLimitation": "Process RSS snapshots, not peak memory or isolated model memory; Python libraries and other candidates are resident."
+  },
+  "limitations": [
+    "Historical, single-source benchmark; no temporal or independent-corpus evaluation.",
+    "Labels are dataset labels, not independently verified authenticity.",
+    "Scores are uncalibrated classifier signals and are not real-world fraud probabilities.",
+    "URL grouping uses bundled PSL/private-suffix data; text grouping catches normalized numeric/URL templates, not all paraphrases.",
+    "No raw record or live URL is written to the report or opened."
+  ],
+  "dependencies": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.31.1",
+    "skl2onnx": "1.21.0",
+    "tldextract": "5.4.0"
+  }
+}

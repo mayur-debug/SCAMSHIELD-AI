@@ -20,11 +20,15 @@ interface WorkerReply {
   ready?: boolean;
   toolsReady?: boolean;
   toolBytes?: number;
+  modelsReady?: boolean;
+  modelBytes?: number;
 }
 const initial = {
   ready: false,
   toolsReady: false,
   toolBytes: 0,
+  modelsReady: false,
+  modelBytes: 0,
   status: "Preparing offline app…",
 };
 function message(
@@ -56,6 +60,7 @@ const RuntimeContext = createContext({
   busy: false,
   installAvailable: false,
   prepareTools: async () => {},
+  prepareModels: async () => {},
   install: async () => {},
 });
 export function RuntimeProvider({ children }: { children: ReactNode }) {
@@ -103,6 +108,8 @@ export function RuntimeProvider({ children }: { children: ReactNode }) {
               ready: true,
               toolsReady: Boolean(reply.toolsReady),
               toolBytes: reply.toolBytes ?? 0,
+              modelsReady: Boolean(reply.modelsReady),
+              modelBytes: reply.modelBytes ?? 0,
               status: "Offline app ready",
             });
         })
@@ -155,9 +162,37 @@ export function RuntimeProvider({ children }: { children: ReactNode }) {
     installPrompt.current = null;
     setInstallAvailable(false);
   }
+  async function prepareModels() {
+    if (!active.current) return;
+    setBusy(true);
+    try {
+      const reply = await message(active.current, "CACHE_MODELS", (status) =>
+        setState((previous) => ({ ...previous, status })),
+      );
+      setState((previous) => ({
+        ...previous,
+        modelsReady: Boolean(reply.modelsReady),
+        status: "Offline ML assets ready",
+      }));
+    } catch {
+      setState((previous) => ({
+        ...previous,
+        status: "ML preparation did not complete. Reconnect and retry.",
+      }));
+    } finally {
+      setBusy(false);
+    }
+  }
   return (
     <RuntimeContext.Provider
-      value={{ ...state, busy, installAvailable, prepareTools, install }}
+      value={{
+        ...state,
+        busy,
+        installAvailable,
+        prepareTools,
+        prepareModels,
+        install,
+      }}
     >
       {children}
     </RuntimeContext.Provider>

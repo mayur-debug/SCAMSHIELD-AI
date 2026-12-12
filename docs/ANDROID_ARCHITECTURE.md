@@ -41,6 +41,8 @@ Instrumentation tests create synthetic files in the test device's Downloads prov
 
 Five destinations provide the dashboard, seven scanner types, history, educational guidance and settings. Analytics derive from saved summaries. Manually shared plain text, PNG/JPEG and PDF content requires review before analysis. Files require an extraction action. Camera permission is requested only when starting QR capture. CameraX closes frames and unbinds use cases on exit. Decoded URLs and UPI metadata remain text. No destination or payment is launched.
 
+Phase 5 adds optional local URL-phishing and English SMS-spam assessments through ONNX Runtime 1.31.1. The models and numeric preprocessing contract are bundled in the APK and verified before loading. Telemetry is disabled. Successful inference adds a separate classification and model version without changing the rule score; errors retain rules-only results. The per-scanner “Add local ML assessment” switch starts off. History can retain hybrid method/version metadata, with no input, extracted text or model signal. See [ML training and limitations](ML_PIPELINE.md).
+
 ## Processing boundaries
 
 | Input          | Limit and behavior                                                                                     |

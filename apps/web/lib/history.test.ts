@@ -31,6 +31,34 @@ describe("private summary storage", () => {
     expect(decodeState(null)).toEqual(defaultHistory());
     expect(defaultHistory().enabled).toBe(false);
   });
+  it("round-trips minimal hybrid metadata and rejects invalid combinations", () => {
+    const hybrid = toSummary({
+      ...result,
+      method: "hybrid",
+      modelVersion: "0.5.0",
+      modelAssessment: {
+        task: "sms-spam",
+        signal: 0.8,
+        threshold: 0.45,
+        positive: true,
+      },
+    });
+    const json = exportJson([hybrid]);
+    expect(decodeImport(json)).toEqual([hybrid]);
+    expect(json).not.toContain("modelAssessment");
+    expect(json).not.toContain("PRIVATE_SECRET");
+    expect(() =>
+      decodeImport(exportJson([{ ...hybrid, method: "rules" }])),
+    ).toThrow();
+    expect(() =>
+      decodeImport(
+        JSON.stringify({
+          version: 1,
+          scans: [{ ...hybrid, modelVersion: "=HYPERLINK()" }],
+        }),
+      ),
+    ).toThrow();
+  });
   it("keeps submissions and free-text explanations out of exports", () => {
     const json = exportJson([summary]);
     expect(json).not.toContain("PRIVATE_SECRET");

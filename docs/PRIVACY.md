@@ -4,6 +4,8 @@ The following sections describe the web app. Native Android has the same default
 
 All seven scanners process user-selected content locally. The app has no account, telemetry, third-party fonts or content-submission endpoint. Public application assets load from the hosting origin.
 
+Optional local URL/SMS models receive bounded numeric features in a dedicated browser worker. Original content is not included in model or runtime download requests. ML assets have a separate preparation action and versioned cache, adding about 15 MB. Hybrid exports include classifier metadata; history retains only the method and model version, with no original content or model signals. Android bundles the same models, retains no network permission and explicitly disables ONNX telemetry. Development training uses public, attributed datasets and never collects application scans. See [ML boundaries](ML_PIPELINE.md).
+
 Submitted text, email fields, decoded QR content and extracted document text remain in browser memory until cleared or navigation releases the page. Selected files are released from the input after extraction. Worker resources are terminated or destroyed after processing. Exported analysis results contain fixed descriptions and metadata.
 
 History is disabled by default. Opt-in history stores up to 200 minimal summaries with configurable retention. LocalStorage contains the theme preference and a versioned history/preferences envelope. Summaries exclude original input, file names, extracted content, free-form explanations and payee information. Summary metadata can still reveal scan topics and activity times to people or extensions with access to the browser profile.

@@ -1,5 +1,7 @@
 # Testing
 
+Phase 5 adds `.\ai\.venv\Scripts\python.exe -m pytest ai/tests -q`, Ruff checks, `node scripts/check-models.mjs`, Kotlin feature fixtures and Android ONNX parity/UI tests. Browser scenarios cover optional offline models, corrupt-asset fallback, cancellation, hybrid-summary privacy and clearing the ML cache. The Python pipeline evaluates grouped held-out data; synthetic portability cases are excluded from accuracy claims. See [the ML pipeline](ML_PIPELINE.md) and [progress](PROGRESS.md) for actual results.
+
 Android checks use `.\scripts\android.ps1 :engine:test :app:testDebugUnitTest :app:lintDebug :app:assembleDebug`. Kotlin tests consume the same versioned accepted/rejected vectors as TypeScript and verify summary import, retention and content exclusion. Instrumentation tests cover the Android ICU adapter, manifest permissions, Keystore storage, bundled OCR/QR, isolated PDFs and Compose scan/history flows. Run `.\scripts\android.ps1 :app:connectedDebugAndroidTest` with a dedicated API 35+ device running. See [Android setup](ANDROID_ARCHITECTURE.md) and [actual results](PROGRESS.md).
 
 Run checks from the workspace root using the pinned pnpm version.

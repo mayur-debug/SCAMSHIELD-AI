@@ -85,7 +85,7 @@ Scores have no statistical calibration. A low score does not guarantee safety. T
 
 The JSON request shape, result schema, rule specification and accepted/rejected fixtures provide the future Kotlin port's contract. Implement the documented normalization, URL features and token rules in Kotlin, then run every shared vector. Expected indicator IDs, integer scores and categories have zero tolerance. UUIDs and timestamps are validated by shape and omitted from parity comparison.
 
-Kotlin implementation and device tests are scheduled for Phase 4. Python model preprocessing and ordered numeric model features will be specified when a model is developed in Phase 5.
+The Kotlin implementation and device parity tests were added in Phase 4. Phase 5 adds `extractModelFeatures`, `modelTaskFor` and `attachModelAssessment` without changing synchronous `analyze` or its rule scores. The numeric feature contract and ONNX input/output fixtures are shared with Python and Kotlin. Hybrid assessments add optional bounded model metadata; the classifier signal remains separate from the rule score. See [ML preprocessing and evaluation](ML_PIPELINE.md).
 
 ## Reference-domain provenance
 

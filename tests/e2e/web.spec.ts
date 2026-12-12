@@ -359,13 +359,19 @@ test("two tabs serialize history writes and clear in-memory content together", a
   await expect(
     other.getByText("Analysis complete. Summary saved to local history."),
   ).toBeVisible();
-  expect(
-    await page.evaluate(
-      () =>
-        JSON.parse(localStorage.getItem("scamshield-history-v1") ?? "{}").scans
-          .length,
-    ),
-  ).toBe(2);
+  await expect
+    .poll(async () =>
+      Promise.all(
+        [page, other].map((tab) =>
+          tab.evaluate(
+            () =>
+              JSON.parse(localStorage.getItem("scamshield-history-v1") ?? "{}")
+                .scans?.length,
+          ),
+        ),
+      ),
+    )
+    .toEqual([2, 2]);
   await other
     .getByLabel("Message content", { exact: true })
     .fill("UNSAVED_PRIVATE");

@@ -155,6 +155,13 @@ fun ScanScreen(model: ScamViewModel, state: ScanUiState) {
                 }
             }
             if (state.details.isNotEmpty()) Text(state.details)
+            if (state.type !in listOf("email", "job-offer") && state.context != "job-offer") {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text("Add local ML assessment", modifier = Modifier.weight(1f))
+                    Switch(state.modelEnabled, model::modelEnabled, enabled = !state.processing, modifier = Modifier.semantics { contentDescription = "Add local ML assessment" })
+                }
+                Text("Experimental URL-phishing and English SMS-spam classifiers. The rule score stays unchanged. Spam does not establish fraud.", style = MaterialTheme.typography.bodySmall)
+            }
             Button(onClick = model::analyze, enabled = !state.processing && state.content.isNotBlank(), modifier = Modifier.fillMaxWidth()) { Text("Analyze content") }
             if (state.processing) OutlinedButton(onClick = model::cancel) { Text("Cancel processing") }
             TextButton(onClick = model::clear) { Text("Clear inputs and result") }
@@ -171,6 +178,11 @@ fun ResultPanel(result: AnalysisResult) {
     Panel("Analysis result") {
         Text(result.score.toString() + "/100 · " + result.category.replace("-", " ") + " risk indicators", style = MaterialTheme.typography.headlineSmall)
         Text("Heuristic rule-based assessment. Low risk does not guarantee safety.")
+        result.modelAssessment?.let { assessment ->
+            Text("Local ML assessment", style = MaterialTheme.typography.titleMedium)
+            Text(if (assessment.positive) (if (assessment.task == "url-phishing") "Phishing-like URL signal" else "Spam-like SMS signal") else "Below the model alert threshold")
+            Text("Experimental classification; neither a safety verdict nor a calibrated fraud probability. Model " + result.modelVersion, style = MaterialTheme.typography.bodySmall)
+        }
         if (result.indicators.isEmpty()) Text("The current rules found no matching indicators.")
         result.indicators.forEach { indicator ->
             HorizontalDivider()
@@ -245,7 +257,7 @@ fun SettingsScreen(model: ScamViewModel, state: ScanUiState) {
         }
         Panel("About") {
             Text("ScamShield AI · Android MVP")
-            Text("Engine " + model.engine.spec.version + " uses English rules with uncalibrated scores. OCR and QR models are bundled for local use.")
+            Text("Engine " + model.engine.spec.version + " uses English rules with uncalibrated scores. OCR, QR and optional URL/SMS classifiers are bundled for local use.")
             Text("Android native code has no network permission. Detection accuracy and multilingual performance have not been measured.")
         }
         Notice(state)

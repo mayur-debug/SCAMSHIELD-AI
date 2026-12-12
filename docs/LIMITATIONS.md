@@ -12,4 +12,6 @@ Offline access requires the production app cache to finish while connected. File
 
 Browser verification currently covers desktop Microsoft Edge and its narrow viewport, with automated axe checks on selected flows. Additional browser engines, actual mobile devices, operating-system PWA installation, full manual accessibility review and adversarial file evaluation remain unverified.
 
-Android API 26–34 uses PDF page OCR and cannot extract embedded links. Physical camera behavior, older Android devices, full manual accessibility and adversarial file testing require further validation. The browser extension, trained fraud models, multilingual detection, signed updates and a conversational offline assistant remain later phases.
+Android API 26–34 uses PDF page OCR and cannot extract embedded links. Physical camera behavior, older Android devices, full manual accessibility and adversarial file testing require further validation.
+
+Optional URL and SMS models have measured historical, single-source, grouped test results. These are not real-world fraud-accuracy estimates. SMS spam/ham labels cannot establish fraud. Domain/template grouping reduces some leakage but does not remove corpus artifacts or all paraphrase overlap. Independent/temporal evaluation, calibration, physical-device performance and provenance-cleared recruitment data remain pending. Models add a separate classification and do not change rule scores. The browser extension, multilingual detection, signed updates and a conversational offline assistant remain later phases.

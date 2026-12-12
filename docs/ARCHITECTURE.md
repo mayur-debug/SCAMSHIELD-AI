@@ -8,6 +8,9 @@ packages/shared-types    TypeScript result types and portable JSON Schema
 packages/fraud-engine    Offline TypeScript validation, features, text rules and scoring
 resources                Versioned rules, request schema and synthetic parity fixtures
 docs                     Architecture, roadmap, security and deployment
+ai                       Bounded offline Python training and evaluation
+resources/ml             Versioned numeric preprocessing contract
+resources/models         Small evaluated ONNX models, manifests and provenance
 ```
 
 Next.js prebuilds the landing page, dashboard, scanners and personal workspace routes. Deployment needs only hosted static files. Client components handle input, local processing and optional summary storage. React renders submitted values as text. The build bundles processing resources and generates versioned offline caches.
@@ -20,6 +23,6 @@ Core analysis evaluates user-selected input on-device and leaves submitted desti
 
 Web preferences and opt-in bounded summaries use LocalStorage. Web Locks serialize history changes across tabs. Strict schemas constrain imported summaries. Android preferences use DataStore and history uses encrypted private internal files with a Keystore-managed key. The extension will use Chrome Storage.
 
-Python will prepare and evaluate models separately. Any accepted ONNX export will travel with an explicit, versioned feature order and preprocessing contract validated in both client runtimes. Rules remain available independently of a model.
+Python prepares and evaluates models separately. Phase 5 bundles URL and SMS classifiers with a versioned numeric feature contract and shared portability fixtures. Browser WASM and Android ONNX Runtime execute the models locally. Model assessments are optional and separate from the unchanged rule score. A third browser cache prepares public ML assets independently of file tools. Rules remain available when models are disabled or fail. See [the ML pipeline](ML_PIPELINE.md).
 
 Node.js 24 covers the Next.js runtime and development tooling. The Android guide documents the selected Gradle, JDK, Kotlin and Compose versions. The web build remains independent of the Android toolchain.

@@ -11,8 +11,8 @@ android {
         applicationId = "ai.scamshield.android"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.4.0"
+        versionCode = 2
+        versionName = "0.5.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes { release { isMinifyEnabled = false } }
@@ -27,12 +27,13 @@ kotlin {
     compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
 }
 val syncSharedResources by tasks.registering(Sync::class) {
-    from("../../../resources") { include("fraud-rules/**", "schemas/**", "test-vectors/**") }
+    from("../../../resources") { include("fraud-rules/**", "schemas/**", "test-vectors/**", "ml/**", "models/**") }
     into(layout.buildDirectory.dir("generated/sharedAssets"))
 }
 tasks.named("preBuild") { dependsOn(syncSharedResources) }
 dependencies {
     implementation(project(":engine"))
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.31.1")
     val composeBom = platform("androidx.compose:compose-bom:2025.12.01")
     implementation(composeBom)
     androidTestImplementation(composeBom)

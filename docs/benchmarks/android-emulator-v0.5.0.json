@@ -1,0 +1,21 @@
+{
+  "runtime": "ONNX Runtime Android 1.31.1, one intra/inter-op thread",
+  "device": "API 35 AOSP x86_64 emulator, software graphics, WHPX",
+  "modelVersion": "0.5.0",
+  "network": "Wi-Fi and mobile data disabled",
+  "limitations": "First call includes feature extraction and lazy runtime/session setup. Subsequent means cover different synthetic portability inputs. Not warmed p95 or physical-phone measurements.",
+  "models": [
+    {
+      "task": "url-phishing",
+      "firstMs": 469.7605,
+      "subsequentMeanMs": 4.280025,
+      "samples": 5
+    },
+    {
+      "task": "sms-spam",
+      "firstMs": 68.8373,
+      "subsequentMeanMs": 1.5967833333333334,
+      "samples": 7
+    }
+  ]
+}

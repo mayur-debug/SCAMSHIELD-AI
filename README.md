@@ -2,7 +2,7 @@
 
 **Detect Scams. Protect Privacy. Stay Secure.**
 
-The web MVP checks URLs, messages, emails, recruitment offers, selected screenshots, QR images and selectable-text PDFs locally. The native Android MVP adds CameraX QR scanning, bundled English OCR, isolated PDF processing and share-to-app input. Both provide explainable heuristic results, optional summary history, personal analytics and privacy controls. Detection currently uses English rules.
+The web MVP checks URLs, messages, emails, recruitment offers, selected screenshots, QR images and selectable-text PDFs locally. The native Android MVP adds CameraX QR scanning, bundled English OCR, isolated PDF processing and share-to-app input. Both provide explainable heuristic results, optional summary history, personal analytics and privacy controls. English rules remain the baseline. Optional URL-phishing and SMS-spam models add separate local assessments using ONNX; their signals do not change the rule score or establish authenticity.
 
 ## Run locally
 
@@ -30,6 +30,8 @@ The build writes static output to `apps/web/out`. Run `pnpm preview` and open [t
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [Android setup, APK and architecture](docs/ANDROID_ARCHITECTURE.md)
+- [Offline ML training, evaluation and inference](docs/ML_PIPELINE.md)
+- [Datasets and provenance](docs/DATASETS.md)
 - [Roadmap and current status](docs/ROADMAP.md)
 - [Progress and verification](docs/PROGRESS.md)
 - [Fraud engine API and algorithms](docs/FRAUD_ENGINE.md)

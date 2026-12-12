@@ -18,7 +18,8 @@ data class ScanUiState(
     val context: String = "message", val extracted: Boolean = false, val details: String = "",
     val limitations: List<String> = emptyList(), val result: AnalysisResult? = null,
     val processing: Boolean = false, val cameraOpen: Boolean = false, val message: String = "",
-    val error: String? = null, val local: LocalState = LocalState(), val sharedNonce: Int = 0
+    val error: String? = null, val local: LocalState = LocalState(), val sharedNonce: Int = 0,
+    val modelEnabled: Boolean = false
 )
 val scanNames = linkedMapOf("url" to "URL", "message" to "Message", "email" to "Email", "job-offer" to "Job offer", "screenshot" to "Screenshot", "qr" to "QR code", "pdf" to "PDF")
 class ScamViewModel(application: Application) : AndroidViewModel(application) {
@@ -40,6 +41,7 @@ class ScamViewModel(application: Application) : AndroidViewModel(application) {
     fun sender(value: String) { if (value.length <= 320) mutableState.update { it.copy(sender = value) } }
     fun reply(value: String) { if (value.length <= 320) mutableState.update { it.copy(replyTo = value) } }
     fun context(value: String) { mutableState.update { it.copy(context = value) } }
+    fun modelEnabled(enabled: Boolean) { mutableState.update { it.copy(modelEnabled = enabled, result = null) } }
     fun selectType(type: String) {
         require(type in scanNames)
         cancel()
@@ -89,7 +91,17 @@ class ScamViewModel(application: Application) : AndroidViewModel(application) {
                 val source = if (input.type == "qr") {
                     if (Regex("""^(?:https?://|www\.)""", RegexOption.IGNORE_CASE).containsMatchIn(input.content)) "url" else "message"
                 } else if (input.type in listOf("pdf", "screenshot")) input.context else input.type
-                val result = withContext(Dispatchers.Default) { engine.analyze(source, input.content, input.sender.takeIf { input.type == "email" && it.isNotBlank() }, input.replyTo.takeIf { input.type == "email" && it.isNotBlank() }) }
+                var analysis = withContext(Dispatchers.Default) { engine.analyze(source, input.content, input.sender.takeIf { input.type == "email" && it.isNotBlank() }, input.replyTo.takeIf { input.type == "email" && it.isNotBlank() }) }
+                if (input.modelEnabled && modelTaskFor(source) != null) {
+                    analysis = try {
+                        val assessment = withTimeout(10000) { app.localModels.assess(modelTaskFor(source)!!, input.content) }
+                        withModelAssessment(analysis, assessment, app.localModels.manifest.modelVersion)
+                    } catch (_: TimeoutCancellationException) { analysis.copy(limitations = analysis.limitations + "The local model timed out. Rules-only analysis was used.") }
+                    catch (error: CancellationException) { throw error }
+                    catch (_: LinkageError) { analysis.copy(limitations = analysis.limitations + "The local model runtime is unsupported on this device. Rules-only analysis was used.") }
+                    catch (_: Exception) { analysis.copy(limitations = analysis.limitations + "The local model was unavailable. Rules-only analysis was used.") }
+                }
+                val result = analysis
                     .let { it.copy(scanType = input.type, limitations = (it.limitations + input.limitations + if (input.type == "qr") listOf("QR payment metadata and encoded text do not establish authenticity.") else emptyList()).distinct()) }
                 if (request != generation) return@launch
                 mutableState.update { it.copy(result = result, content = if (input.type in listOf("pdf", "screenshot", "qr")) it.content else "", sender = "", replyTo = "") }

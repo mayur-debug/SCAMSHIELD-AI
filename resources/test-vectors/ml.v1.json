@@ -1,0 +1,239 @@
+{
+  "version": 1,
+  "featureVersion": "1.0.0",
+  "modelVersion": "0.5.0",
+  "featureTolerance": 1e-6,
+  "signalTolerance": 5e-5,
+  "description": "Synthetic portability fixtures. Not detection-accuracy examples.",
+  "vectors": [
+    {
+      "id": "url-phishing-0",
+      "task": "url-phishing",
+      "content": "https://example.com",
+      "nonzeroFeatures": [
+        [0, 0.0023193359375],
+        [2, 0.7894737124443054],
+        [4, 0.015625],
+        [6, 0.015625],
+        [13, 0.03125],
+        [16, 1.0],
+        [17, 0.04296875],
+        [18, 0.0625]
+      ],
+      "signal": 0.7787978649139404,
+      "positive": true
+    },
+    {
+      "id": "url-phishing-1",
+      "task": "url-phishing",
+      "content": "http://192.0.2.1/login?account=42",
+      "nonzeroFeatures": [
+        [0, 0.0040283203125],
+        [1, 0.24242424964904785],
+        [2, 0.4848484992980957],
+        [4, 0.046875],
+        [6, 0.0234375],
+        [7, 0.0625],
+        [9, 0.03125],
+        [13, 0.03125],
+        [15, 1.0],
+        [17, 0.03515625],
+        [18, 0.1875],
+        [19, 0.000732421875],
+        [20, 0.001220703125],
+        [21, 0.046875],
+        [22, 0.125],
+        [23, 1.0]
+      ],
+      "signal": 0.9999995827674866,
+      "positive": true
+    },
+    {
+      "id": "url-phishing-2",
+      "task": "url-phishing",
+      "content": "https://example.com/verify/%40?x=12345",
+      "nonzeroFeatures": [
+        [0, 0.004638671875],
+        [1, 0.18421052396297455],
+        [2, 0.5789473652839661],
+        [4, 0.015625],
+        [6, 0.03125],
+        [7, 0.0625],
+        [9, 0.03125],
+        [10, 0.0078125],
+        [13, 0.03125],
+        [16, 1.0],
+        [17, 0.04296875],
+        [18, 0.0625],
+        [19, 0.0013427734375],
+        [20, 0.0008544921875],
+        [21, 0.078125],
+        [22, 0.0625]
+      ],
+      "signal": 0.9999995827674866,
+      "positive": true
+    },
+    {
+      "id": "url-phishing-3",
+      "task": "url-phishing",
+      "content": "HTTPS://EXAMPLE.COM/\ud83d\ude00?q=7",
+      "nonzeroFeatures": [
+        [0, 0.003173828125],
+        [1, 0.03846153989434242],
+        [2, 0.6153846383094788],
+        [3, 0.07692307978868484],
+        [4, 0.015625],
+        [6, 0.0234375],
+        [7, 0.0625],
+        [9, 0.03125],
+        [13, 0.03125],
+        [16, 1.0],
+        [17, 0.04296875],
+        [18, 0.0625],
+        [19, 0.0003662109375],
+        [20, 0.0003662109375],
+        [21, 0.015625]
+      ],
+      "signal": 0.9999995827674866,
+      "positive": true
+    },
+    {
+      "id": "url-phishing-4",
+      "task": "url-phishing",
+      "content": "example.com:8080/path",
+      "nonzeroFeatures": [
+        [0, 0.0025634765625],
+        [1, 0.190476194024086],
+        [2, 0.6666666865348816],
+        [4, 0.015625],
+        [6, 0.0078125],
+        [13, 0.03125],
+        [17, 0.0625],
+        [18, 0.0625],
+        [19, 0.0006103515625],
+        [21, 0.0625]
+      ],
+      "signal": 0.984744668006897,
+      "positive": true
+    },
+    {
+      "id": "sms-spam-0",
+      "task": "sms-spam",
+      "content": "Hello, our meeting is tomorrow.",
+      "nonzeroFeatures": [
+        [138, 1.0],
+        [286, 1.0],
+        [357, 1.0],
+        [379, 1.0],
+        [680, 1.0],
+        [722, 1.0],
+        [1253, 1.0],
+        [1264, 1.0],
+        [1684, 1.0]
+      ],
+      "signal": 0.0899864137172699,
+      "positive": false
+    },
+    {
+      "id": "sms-spam-1",
+      "task": "sms-spam",
+      "content": "Share your OTP now",
+      "nonzeroFeatures": [
+        [31, 1.0],
+        [174, 1.0],
+        [537, 1.0],
+        [795, 1.0],
+        [1477, 1.0],
+        [1495, 1.0],
+        [1718, 1.0]
+      ],
+      "signal": 0.07882565259933472,
+      "positive": false
+    },
+    {
+      "id": "sms-spam-2",
+      "task": "sms-spam",
+      "content": "Claim your free prize by calling 123456 today",
+      "nonzeroFeatures": [
+        [55, 1.0],
+        [130, 1.0],
+        [176, 1.0],
+        [205, 1.0],
+        [220, 1.0],
+        [308, 1.0],
+        [339, 1.0],
+        [537, 1.0],
+        [591, 1.0],
+        [628, 1.0],
+        [858, 1.0],
+        [1162, 1.0],
+        [1344, 1.0],
+        [1502, 1.0],
+        [1908, 1.0]
+      ],
+      "signal": 0.35108083486557007,
+      "positive": false
+    },
+    {
+      "id": "sms-spam-3",
+      "task": "sms-spam",
+      "content": "Never share your password.",
+      "nonzeroFeatures": [
+        [203, 1.0],
+        [250, 1.0],
+        [259, 1.0],
+        [537, 1.0],
+        [568, 1.0],
+        [795, 1.0],
+        [1477, 1.0]
+      ],
+      "signal": 0.08923682570457458,
+      "positive": false
+    },
+    {
+      "id": "sms-spam-4",
+      "task": "sms-spam",
+      "content": "Review https://example.com now",
+      "nonzeroFeatures": [
+        [174, 1.0],
+        [1323, 1.0],
+        [1562, 1.0],
+        [1750, 1.0],
+        [1760, 1.0]
+      ],
+      "signal": 0.13259804248809814,
+      "positive": false
+    },
+    {
+      "id": "sms-spam-5",
+      "task": "sms-spam",
+      "content": "Call 42. Call 42!",
+      "nonzeroFeatures": [
+        [176, 2.0],
+        [183, 1.0],
+        [1346, 2.0],
+        [1359, 2.0]
+      ],
+      "signal": 0.996558427810669,
+      "positive": true
+    },
+    {
+      "id": "sms-spam-6",
+      "task": "sms-spam",
+      "content": "Unicode caf\u00e9 \ud83d\ude00 and \u2019curly\u2019 quotes",
+      "nonzeroFeatures": [
+        [434, 1.0],
+        [539, 1.0],
+        [649, 1.0],
+        [671, 1.0],
+        [1215, 1.0],
+        [1368, 1.0],
+        [1383, 1.0],
+        [1603, 1.0],
+        [1756, 1.0]
+      ],
+      "signal": 0.017516136169433594,
+      "positive": false
+    }
+  ]
+}

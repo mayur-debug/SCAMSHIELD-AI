@@ -1,5 +1,11 @@
 # Decisions
 
+## Phase 5 keeps model assessments separate from rule scores
+
+The first models are historical-data URL-phishing and English SMS-spam baselines. They have no calibrated current-world fraud probability. Successful inference adds bounded metadata and uses result method `hybrid`, while score/category/indicators remain entirely rule-derived. Model execution starts optional. Missing or incompatible models retain explained rules-only results.
+
+Both models consume shared numeric features. Training-only IDF/scaling stays inside the model graph. This avoids shipping string tokenizers, third-party vocabulary files or a Python service to clients. ONNX Runtime 1.31.1 is matched across Python, browser WASM and Android. Python and Android runtime telemetry is explicitly disabled. Browser workers receive numeric features and fetch only same-origin public assets.
+
 ## Android isolates PDF parsing
 
 An isolated service receives only a read-only PDF descriptor and exchanges bounded text or rendered-page pipes. Timeouts and cancellation terminate that process. API 35+ supplies native text/link extraction; earlier devices and image-only pages use bundled English OCR. This avoids shipping another general PDF parser in the main process. Device testing remains necessary across supported versions.

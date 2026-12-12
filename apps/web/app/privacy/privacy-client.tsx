@@ -115,6 +115,33 @@ export function PrivacyClient() {
         <ThemeToggle />
       </section>
       <section className="card">
+        <h2>Optional local machine learning</h2>
+        <p>
+          Experimental URL-phishing and English SMS-spam models run on this
+          device. Model signals are not calibrated fraud probabilities. Rule
+          scores stay unchanged, and email/recruitment continue to use rules.
+        </p>
+        <p>
+          {runtime.modelsReady
+            ? "ML assets are cached for offline use."
+            : "Prepare the public model and runtime assets once while connected."}
+        </p>
+        <button
+          className="secondary"
+          disabled={!runtime.ready || runtime.busy || runtime.modelsReady}
+          onClick={() => void runtime.prepareModels()}
+        >
+          Prepare ML assets offline
+          {runtime.modelBytes > 0
+            ? " (" + Math.ceil(runtime.modelBytes / 1048576) + " MB)"
+            : ""}
+        </button>
+        <p>
+          Enable “Add local ML assessment” on a supported scanner to use a
+          model. Original content is never sent to a server.
+        </p>
+      </section>
+      <section className="card">
         <h2>Clear application data</h2>
         <p>
           Delete saved summaries, preferences, this app’s offline assets, and

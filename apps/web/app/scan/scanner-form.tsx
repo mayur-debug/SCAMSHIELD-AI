@@ -5,6 +5,7 @@ import {
   analyze,
   InputValidationError,
   limits,
+  modelTaskFor,
 } from "@scamshield/fraud-engine";
 import type { AnalysisResult, ScanType } from "@scamshield/shared-types";
 import { scanners } from "../catalog";
@@ -30,6 +31,7 @@ export function ScannerForm({ type }: { type: ScanType }) {
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [modelEnabled, setModelEnabled] = useState(false);
   const controller = useRef<AbortController | null>(null);
   const fileInput = useRef<HTMLInputElement | null>(null);
   const history = useHistory();
@@ -44,6 +46,7 @@ export function ScannerForm({ type }: { type: ScanType }) {
     setStatus("");
     setError("");
     setBusy(false);
+    setModelEnabled(false);
     if (fileInput.current) fileInput.current.value = "";
   }
   useEffect(() => {
@@ -55,6 +58,8 @@ export function ScannerForm({ type }: { type: ScanType }) {
       setQr(null);
       setStatus("");
       setError("");
+      setBusy(false);
+      setModelEnabled(false);
     };
     window.addEventListener(clearEvent, clearInputs);
     return () => {
@@ -101,6 +106,9 @@ export function ScannerForm({ type }: { type: ScanType }) {
     }
   }
   async function submit(fields: Fields) {
+    controller.current?.abort();
+    const abort = new AbortController();
+    controller.current = abort;
     setBusy(true);
     setError("");
     setStatus("");
@@ -124,7 +132,20 @@ export function ScannerForm({ type }: { type: ScanType }) {
           ? { replyTo: fields.replyTo }
           : {}),
       };
-      const analysis = analyze(input);
+      let analysis = analyze(input);
+      const task = modelTaskFor(sourceType);
+      if (modelEnabled && task) {
+        setStatus("Running local ML assessment…");
+        const { addLocalAssessment } = await import("../../lib/local-model");
+        if (abort.signal.aborted) return;
+        analysis = await addLocalAssessment(
+          analysis,
+          task,
+          fields.content,
+          abort.signal,
+        );
+      }
+      if (abort.signal.aborted) return;
       const next: AnalysisResult = {
         ...analysis,
         scanType: type,
@@ -150,24 +171,44 @@ export function ScannerForm({ type }: { type: ScanType }) {
         );
       }
     } catch (failure) {
+      if (abort.signal.aborted) return;
       setError(
         failure instanceof InputValidationError
           ? failure.message
           : "Analysis could not be completed. Check the content and try again.",
       );
     } finally {
-      setBusy(false);
+      if (controller.current === abort) setBusy(false);
     }
   }
   return (
     <>
       <form
         className="card scanner-panel"
-        onSubmit={handleSubmit(submit)}
+        onSubmit={(event) => void handleSubmit(submit)(event)}
         noValidate
       >
         <h2>{isFile ? "Choose a local file" : "Analyze content"}</h2>
         <p>Processing stays on this device. English rules are used.</p>
+        {type !== "email" && type !== "job-offer" && (
+          <>
+            <label className="checkbox-label">
+              <input
+                type="checkbox"
+                checked={modelEnabled}
+                disabled={busy}
+                onChange={(event) => setModelEnabled(event.target.checked)}
+              />
+              Add local ML assessment
+            </label>
+            <p className="hint">
+              Experimental URL-phishing and English SMS-spam models. The rule
+              score stays unchanged. Spam does not establish fraud. Recruitment
+              context uses rules only. Prepare ML assets in Privacy for offline
+              use.
+            </p>
+          </>
+        )}
         {isFile && (
           <>
             <label htmlFor="scan-file">{scanners[type].input}</label>

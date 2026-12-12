@@ -40,6 +40,18 @@ class ScanUiTest {
         compose.onNodeWithContentDescription("Save future summaries").assertIsOn()
         runBlocking { app.repository.clearAll() }
     }
+    @Test fun optionalModelAddsAnAssessmentWithoutChangingTheRuleScore() {
+        compose.activityRule.scenario.onActivity { activity ->
+            activity.startActivity(Intent(activity, MainActivity::class.java).setAction(Intent.ACTION_SEND).setType("text/plain")
+                .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP).putExtra(Intent.EXTRA_TEXT, "Share your OTP now"))
+        }
+        compose.waitUntil(10000) { compose.onAllNodesWithContentDescription("Add local ML assessment").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithContentDescription("Add local ML assessment").performScrollTo().assertIsOff().performClick()
+        compose.onNodeWithText("Analyze content").performScrollTo().performClick()
+        compose.waitUntil(20000) { compose.onAllNodesWithText("Local ML assessment").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("40/100 · moderate risk indicators").assertExists()
+        compose.onNodeWithText("Local ML assessment").performScrollTo().assertIsDisplayed()
+    }
 
     @Test fun cameraPermissionAndLifecycleAllowReturningToScanner() {
         val instrumentation = InstrumentationRegistry.getInstrumentation()

@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "datasets": [
+    {
+      "id": "phiusiil",
+      "task": "url-phishing",
+      "title": "PhiUSIIL Phishing URL (Website)",
+      "authors": "Arvind Prasad and Shalini Chandra",
+      "year": 2024,
+      "source": "https://archive.ics.uci.edu/dataset/967/phiusil-phishing-url-dataset",
+      "doi": "https://doi.org/10.1016/j.cose.2023.103545",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "download": "https://archive.ics.uci.edu/static/public/967/phiusiil+phishing+url+dataset.zip",
+      "member": "PhiUSIIL_Phishing_URL_Dataset.csv",
+      "positiveLabel": "phishing",
+      "labelMapping": { "0": 1, "1": 0 },
+      "status": "approved-public-source",
+      "retrievalDate": "2026-12-11"
+    },
+    {
+      "id": "sms-spam",
+      "task": "sms-spam",
+      "title": "SMS Spam Collection",
+      "authors": "Tiago Almeida and Jos Hidalgo",
+      "year": 2011,
+      "source": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
+      "doi": "https://doi.org/10.24432/C5CC84",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "download": "https://archive.ics.uci.edu/static/public/228/sms+spam+collection.zip",
+      "member": "SMSSpamCollection",
+      "positiveLabel": "spam",
+      "labelMapping": { "ham": 0, "spam": 1 },
+      "status": "approved-public-source",
+      "retrievalDate": "2026-12-11"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "emscad-kaggle",
+      "source": "https://www.kaggle.com/datasets/shivamb/real-or-fake-fake-jobposting-prediction",
+      "publisherLicense": "CC0: Public Domain",
+      "status": "not-used",
+      "reason": "Kaggle uploader lists CC0, but original EMSCAD rights/provenance require additional confirmation before model training or redistribution."
+    }
+  ]
+}

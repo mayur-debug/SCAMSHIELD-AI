@@ -13,6 +13,20 @@ const requireTess = createRequire(join(tess, "package.json"));
 const core = dirname(requireTess.resolve("tesseract.js-core/package.json"));
 const eng = dirname(requireWeb.resolve("@tesseract.js-data/eng/package.json"));
 const pdf = dirname(requireWeb.resolve("pdfjs-dist/package.json"));
+const ort = dirname(requireWeb.resolve("onnxruntime-web"));
+for (const file of [
+  "ort.wasm.min.mjs",
+  "ort-wasm-simd-threaded.mjs",
+  "ort-wasm-simd-threaded.wasm",
+])
+  await copy(join(ort, file), join(vendor, "onnx", file));
+await copy(
+  join(root, "resources/licenses/onnxruntime-MIT.txt"),
+  join(vendor, "onnx/LICENSE"),
+);
+await cp(join(root, "resources/models"), join(root, "apps/web/public/models"), {
+  recursive: true,
+});
 await copy(join(tess, "dist/worker.min.js"), join(vendor, "ocr/worker.min.js"));
 await copy(
   join(tess, "dist/worker.min.js.LICENSE.txt"),
@@ -41,4 +55,4 @@ for (const directory of ["cmaps", "standard_fonts"])
   await cp(join(pdf, directory), join(vendor, "pdf", directory), {
     recursive: true,
   });
-console.log("Prepared local OCR and PDF assets.");
+console.log("Prepared local OCR, PDF and ONNX assets.");

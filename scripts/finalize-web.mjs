@@ -28,7 +28,9 @@ for (const file of await walk(out)) {
 const files = await walk(out);
 const core = [];
 const tools = [];
+const models = [];
 let toolBytes = 0;
+let modelBytes = 0;
 const hash = createHash("sha256");
 for (const file of files) {
   const path = relative(out, file).replaceAll("\\", "/");
@@ -65,7 +67,10 @@ for (const file of files) {
   if (path === "index.html") url = base + "/";
   else if (path.endsWith("/index.html"))
     url = base + "/" + path.slice(0, -"index.html".length);
-  if (path.startsWith("vendor/")) {
+  if (path.startsWith("vendor/onnx/") || path.startsWith("models/")) {
+    models.push(url);
+    modelBytes += (await stat(file)).size;
+  } else if (path.startsWith("vendor/")) {
     tools.push(url);
     toolBytes += (await stat(file)).size;
   } else if (path !== "_headers" && path !== ".nojekyll") core.push(url);
@@ -82,7 +87,15 @@ await writeFile(
   template.replace(
     "/* BUILD_CONFIG */",
     "const CONFIG = " +
-      JSON.stringify({ version, cachePrefix, core, tools, toolBytes }) +
+      JSON.stringify({
+        version,
+        cachePrefix,
+        core,
+        tools,
+        toolBytes,
+        models,
+        modelBytes,
+      }) +
       ";",
   ),
 );

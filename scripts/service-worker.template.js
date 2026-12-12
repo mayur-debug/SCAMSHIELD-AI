@@ -1,6 +1,7 @@
 /* BUILD_CONFIG */
 const CORE_CACHE = CONFIG.cachePrefix + "core-" + CONFIG.version;
 const TOOL_CACHE = CONFIG.cachePrefix + "tools-" + CONFIG.version;
+const MODEL_CACHE = CONFIG.cachePrefix + "models-" + CONFIG.version;
 const coreUrls = new Set(
   CONFIG.core.map((path) => new URL(path, self.location.origin).href),
 );
@@ -8,8 +9,13 @@ const toolUrls = new Set(
   CONFIG.tools.map((path) => new URL(path, self.location.origin).href),
 );
 let clearing = false;
+const modelUrls = new Set(
+  CONFIG.models.map((path) => new URL(path, self.location.origin).href),
+);
 let toolTask = null;
 let toolAbort = null;
+let modelTask = null;
+let modelAbort = null;
 const coreAbort = new AbortController();
 async function populate(paths, cacheName, signal, progress) {
   const cache = await caches.open(cacheName);
@@ -47,7 +53,8 @@ self.addEventListener("activate", (event) => {
         if (
           key.startsWith(CONFIG.cachePrefix) &&
           key !== CORE_CACHE &&
-          key !== TOOL_CACHE
+          key !== TOOL_CACHE &&
+          key !== MODEL_CACHE
         )
           await caches.delete(key);
       await self.clients.claim();
@@ -63,7 +70,9 @@ self.addEventListener("fetch", (event) => {
     ? CORE_CACHE
     : toolUrls.has(key)
       ? TOOL_CACHE
-      : null;
+      : modelUrls.has(key)
+        ? MODEL_CACHE
+        : null;
   if (!name || clearing) return;
   event.respondWith(
     (async () => {
@@ -114,11 +123,33 @@ self.addEventListener("message", (event) => {
           }
           await toolTask;
         }
+        if (event.data === "CACHE_MODELS") {
+          if (clearing)
+            throw new Error(
+              "Offline data was cleared. Reload to prepare again.",
+            );
+          if (!modelTask) {
+            modelAbort = new AbortController();
+            modelTask = populate(
+              CONFIG.models,
+              MODEL_CACHE,
+              modelAbort.signal,
+              (done, total) =>
+                port.postMessage({
+                  progress: "Preparing ML assets " + done + " / " + total,
+                }),
+            ).finally(() => {
+              modelTask = null;
+            });
+          }
+          await modelTask;
+        }
         if (event.data === "CLEAR") {
           clearing = true;
           coreAbort.abort();
           toolAbort?.abort();
-          await Promise.allSettled([coreTask, toolTask]);
+          modelAbort?.abort();
+          await Promise.allSettled([coreTask, toolTask, modelTask]);
           for (const key of await caches.keys())
             if (key.startsWith(CONFIG.cachePrefix)) await caches.delete(key);
           port.postMessage({ cleared: true });
@@ -132,10 +163,20 @@ self.addEventListener("message", (event) => {
             ),
           )
         ).every(Boolean);
+        const modelCache = await caches.open(MODEL_CACHE);
+        const modelsReady = (
+          await Promise.all(
+            CONFIG.models.map((path) =>
+              modelCache.match(new URL(path, self.location.origin).href),
+            ),
+          )
+        ).every(Boolean);
         port.postMessage({
           ready: true,
           toolsReady,
           toolBytes: CONFIG.toolBytes,
+          modelsReady,
+          modelBytes: CONFIG.modelBytes,
         });
       } catch {
         port.postMessage({

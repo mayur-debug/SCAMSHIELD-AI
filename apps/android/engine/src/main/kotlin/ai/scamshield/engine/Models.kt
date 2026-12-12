@@ -21,6 +21,7 @@ data class AnalysisResult(
     val engineVersion: String,
     val method: String = "rules",
     val modelVersion: String? = null,
+    val modelAssessment: ModelAssessment? = null,
     val limitations: List<String>
 )
 

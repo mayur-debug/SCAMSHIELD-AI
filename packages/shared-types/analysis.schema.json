@@ -102,6 +102,29 @@
       },
       "maxItems": 50,
       "minItems": 1
+    },
+    "modelAssessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task", "signal", "threshold", "positive"],
+      "properties": {
+        "task": {
+          "enum": ["url-phishing", "sms-spam"]
+        },
+        "signal": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "threshold": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "positive": {
+          "type": "boolean"
+        }
+      }
     }
   },
   "allOf": [
@@ -192,6 +215,19 @@
         "not": {
           "required": ["modelVersion"]
         }
+      }
+    },
+    {
+      "if": {
+        "required": ["modelAssessment"]
+      },
+      "then": {
+        "properties": {
+          "method": {
+            "const": "hybrid"
+          }
+        },
+        "required": ["modelVersion"]
       }
     }
   ]

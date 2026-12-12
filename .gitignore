@@ -5,6 +5,7 @@ out/
 next-env.d.ts
 coverage/
 apps/web/public/vendor/
+apps/web/public/models/
 playwright-report/
 test-results/
 .env*
@@ -15,3 +16,10 @@ local.properties
 apps/android/.gradle/
 apps/android/**/build/
 apps/android/.kotlin/
+ai/.venv/
+ai/data/
+ai/runs/
+**/__pycache__/
+**/.pytest_cache/
+**/.ruff_cache/
+*.egg-info/

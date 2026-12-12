@@ -18,6 +18,13 @@ export { InputValidationError } from "./input";
 export type { DetectionInput } from "./input";
 export { engineVersion, limits, ruleIds } from "./specification";
 export type { RuleId, WeightOverrides } from "./specification";
+export {
+  extractModelFeatures,
+  modelFeatureVersion,
+  modelInputSize,
+  modelTaskFor,
+  attachModelAssessment,
+} from "./ml-features";
 
 export interface AnalysisOptions {
   weights?: WeightOverrides;

@@ -1,0 +1,131 @@
+{
+  "dataset": "sms-spam",
+  "task": "sms-spam",
+  "modelVersion": "0.5.0",
+  "featureVersion": "1.0.0",
+  "cleaning": {
+    "sourceRows": 5574,
+    "duplicateRows": 415,
+    "rejectedRows": 2,
+    "conflictingIdentitiesRemoved": 0,
+    "retainedRows": 5157
+  },
+  "split": {
+    "seed": 20261211,
+    "method": "10 stratified group folds, 7 train / 1 validation / 2 test",
+    "groupOverlap": 0,
+    "partitions": {
+      "train": {
+        "rows": 3612,
+        "negative": 3162,
+        "positive": 450,
+        "groups": 3566,
+        "membershipSha256": "ab5bb425929e1f5a8d9b928bc9abe3ab395174f5104892cee87fbe9b81a3943c"
+      },
+      "validation": {
+        "rows": 515,
+        "negative": 451,
+        "positive": 64,
+        "groups": 509,
+        "membershipSha256": "6a38386d4a3ba1c3367df32d7e9c28ed6553cb7ace47417656f4b82d6d5da323"
+      },
+      "test": {
+        "rows": 1030,
+        "negative": 902,
+        "positive": 128,
+        "groups": 1020,
+        "membershipSha256": "32ed90687d73ead321cfc6c80020976eea8e84317f0df4e17b535560980a4ec7"
+      }
+    }
+  },
+  "selected": "logistic-regression",
+  "selection": "Highest validation F1 under FPR <= 0.03, two-MiB model budget and Python/ONNX parity. Test was evaluated only after selection.",
+  "candidates": {
+    "logistic-regression": {
+      "trainingSeconds": 0.025828500001807697,
+      "onnxBytes": 17041,
+      "maxExportDifference": 2.682209014892578e-7,
+      "threshold": 0.4500000000000001,
+      "validation": {
+        "samples": 515,
+        "accuracy": 0.9766990291262136,
+        "precision": 0.8939393939393939,
+        "recall": 0.921875,
+        "f1": 0.9076923076923077,
+        "falsePositiveRate": 0.015521064301552107,
+        "falseNegativeRate": 0.078125,
+        "confusionMatrix": [
+          [444, 7],
+          [5, 59]
+        ],
+        "rocAuc": 0.9945953436807095,
+        "averagePrecision": 0.9698697483423875
+      }
+    },
+    "naive-bayes": {
+      "trainingSeconds": 0.009361799995531328,
+      "onnxBytes": 25799,
+      "maxExportDifference": 2.0944100150854794e-6,
+      "threshold": 0.22500000000000003,
+      "validation": {
+        "samples": 515,
+        "accuracy": 0.974757281553398,
+        "precision": 0.9811320754716981,
+        "recall": 0.8125,
+        "f1": 0.8888888888888888,
+        "falsePositiveRate": 0.0022172949002217295,
+        "falseNegativeRate": 0.1875,
+        "confusionMatrix": [
+          [450, 1],
+          [12, 52]
+        ],
+        "rocAuc": 0.9859686807095344,
+        "averagePrecision": 0.954188408389324
+      }
+    }
+  },
+  "test": {
+    "samples": 1030,
+    "accuracy": 0.9786407766990292,
+    "precision": 0.9015151515151515,
+    "recall": 0.9296875,
+    "f1": 0.9153846153846154,
+    "falsePositiveRate": 0.014412416851441241,
+    "falseNegativeRate": 0.0703125,
+    "confusionMatrix": [
+      [889, 13],
+      [9, 119]
+    ],
+    "rocAuc": 0.9877182649667405,
+    "averagePrecision": 0.958784646231785
+  },
+  "dummyAlwaysNegativeAccuracy": 0.8757281553398059,
+  "performance": {
+    "runtime": "onnxruntime CPU 1.31.1",
+    "environment": "Windows AMD64",
+    "batchSize": 1,
+    "coldSessionLoadMs": 4.523700001300313,
+    "warmSamples": 50,
+    "warmP50Ms": 0.06564999785041437,
+    "warmP95Ms": 0.105805000566761,
+    "rssBeforeSessionBytes": 197652480,
+    "rssAfterSessionBytes": 197652480,
+    "memoryLimitation": "Process RSS snapshots, not peak memory or isolated model memory; Python libraries and other candidates are resident."
+  },
+  "limitations": [
+    "Historical, single-source benchmark; no temporal or independent-corpus evaluation.",
+    "Labels are dataset labels, not independently verified authenticity.",
+    "Scores are uncalibrated classifier signals and are not real-world fraud probabilities.",
+    "URL grouping uses bundled PSL/private-suffix data; text grouping catches normalized numeric/URL templates, not all paraphrases.",
+    "No raw record or live URL is written to the report or opened."
+  ],
+  "dependencies": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.31.1",
+    "skl2onnx": "1.21.0",
+    "tldextract": "5.4.0"
+  }
+}

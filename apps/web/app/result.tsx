@@ -39,6 +39,23 @@ export function Result({ result }: { result: AnalysisResult }) {
         Heuristic rule-based assessment. A low-risk result does not guarantee
         safety.
       </p>
+      {result.modelAssessment && (
+        <div className="notice">
+          <h3>Local ML assessment</h3>
+          <p>
+            {result.modelAssessment.positive
+              ? result.modelAssessment.task === "url-phishing"
+                ? "Phishing-like URL signal"
+                : "Spam-like SMS signal"
+              : "Below the model alert threshold"}
+          </p>
+          <p>
+            Experimental classification; neither a safety verdict nor a
+            calibrated fraud probability. The score above still comes from
+            rules. Model {result.modelVersion}.
+          </p>
+        </div>
+      )}
       <h3>Detected indicators</h3>
       {result.indicators.length ? (
         <ul className="indicator-list">

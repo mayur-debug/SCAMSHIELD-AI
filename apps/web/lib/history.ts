@@ -18,8 +18,20 @@ export const summarySchema = z
       .string()
       .max(32)
       .regex(/^\d+\.\d+\.\d+$/u),
-    method: z.literal("rules"),
+    method: z.enum(["rules", "hybrid"]),
+    modelVersion: z
+      .string()
+      .max(32)
+      .regex(/^\d+\.\d+\.\d+$/u)
+      .optional(),
   })
+  .refine(
+    (record) =>
+      record.method === "hybrid"
+        ? record.modelVersion !== undefined
+        : record.modelVersion === undefined,
+    "Model version must agree with analysis method.",
+  )
   .refine(
     (record) =>
       record.category ===
@@ -101,6 +113,7 @@ export function toSummary(result: AnalysisResult): ScanSummary {
     analyzedAt: result.analyzedAt,
     engineVersion: result.engineVersion,
     method: result.method,
+    ...(result.modelVersion ? { modelVersion: result.modelVersion } : {}),
   });
 }
 export function mergeHistory(
@@ -127,6 +140,7 @@ export function exportCsv(scans: ScanSummary[]): string {
       "engineVersion",
       "method",
       "indicatorIds",
+      "modelVersion",
     ],
     ...scans.map((scan) => [
       scan.id,
@@ -137,6 +151,7 @@ export function exportCsv(scans: ScanSummary[]): string {
       scan.engineVersion,
       scan.method,
       scan.indicatorIds.join(" "),
+      scan.modelVersion ?? "",
     ]),
   ];
   return rows

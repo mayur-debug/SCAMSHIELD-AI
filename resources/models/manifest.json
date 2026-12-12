@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "featureVersion": "1.0.0",
+  "modelVersion": "0.5.0",
+  "runtimeVersion": "1.31.1",
+  "maxModelBytes": 2097152,
+  "models": [
+    {
+      "task": "url-phishing",
+      "version": "0.5.0",
+      "file": "url-phishing.onnx",
+      "bytes": 218439,
+      "sha256": "288107546202b869907c3b549c76cfe9eb3af097ffa65b6b1707bb740171252b",
+      "inputSize": 25,
+      "inputName": "X",
+      "outputName": "probabilities",
+      "threshold": 0.3500000000000001,
+      "positiveLabel": "phishing"
+    },
+    {
+      "task": "sms-spam",
+      "version": "0.5.0",
+      "file": "sms-spam.onnx",
+      "bytes": 17041,
+      "sha256": "56e543b275e980b90cba707430d25326bbadc8d55cafad88bad976d06a55797a",
+      "inputSize": 2048,
+      "inputName": "features",
+      "outputName": "probabilities",
+      "threshold": 0.4500000000000001,
+      "positiveLabel": "spam"
+    }
+  ]
+}

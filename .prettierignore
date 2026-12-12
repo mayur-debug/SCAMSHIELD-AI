@@ -1,5 +1,6 @@
 pnpm-lock.yaml
 apps/web/public/vendor/
+apps/web/public/models/
 playwright-report/
 test-results/
 .next/
@@ -8,3 +9,6 @@ next-env.d.ts
 .toolchains/
 apps/android/.gradle/
 apps/android/**/build/
+ai/.venv/
+ai/data/
+ai/runs/

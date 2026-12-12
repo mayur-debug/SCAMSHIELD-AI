@@ -9,6 +9,13 @@ export const scanTypes = [
 ] as const;
 export type ScanType = (typeof scanTypes)[number];
 export type RiskCategory = "low" | "moderate" | "high" | "very-high";
+export type ModelTask = "url-phishing" | "sms-spam";
+export interface ModelAssessment {
+  task: ModelTask;
+  signal: number;
+  threshold: number;
+  positive: boolean;
+}
 
 export interface FraudIndicator {
   id: string;
@@ -29,5 +36,6 @@ export interface AnalysisResult {
   engineVersion: string;
   method: "rules" | "hybrid";
   modelVersion?: string;
+  modelAssessment?: ModelAssessment;
   limitations: string[];
 }

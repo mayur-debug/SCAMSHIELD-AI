@@ -1,5 +1,7 @@
 # Current limitations
 
+The Phase 6 browser extension supports manual HTTP(S)/domain URL checks with English heuristics only. It does not scan page content, private messages or navigation automatically, block browsing, verify reputation, expand redirects or run the optional ONNX models. Warnings appear in its popup after a requested scan. Browser-protected pages and local files are unsupported. Local summaries are not encrypted by the app, and expiry runs only during use. Tests use bundled Chromium; native toolbar-bubble appearance, independently installed Chrome/Edge releases, older versions, Firefox/Safari, store review and publication remain unverified. See [the extension guide](BROWSER_EXTENSION.md).
+
 The Phase 3 web MVP uses English heuristic detection. The scores have no statistical calibration or measured fraud-detection accuracy. Low-risk results do not guarantee safety. High scores describe warning signals and cannot establish fraud.
 
 Phrase and request matching can misread quotations, safety advice, indirect requests and complex negation. Obfuscation, unsupported languages and unseen wording can evade rules. Text link extraction covers explicit HTTP(S) and www-prefixed links. The small brand list and ASCII substitutions can miss impersonation or flag legitimate services.

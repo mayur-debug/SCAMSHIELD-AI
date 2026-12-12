@@ -9,9 +9,12 @@
     "dev": "pnpm --filter @scamshield/web dev",
     "build": "pnpm --filter @scamshield/web build",
     "lint": "eslint .",
-    "typecheck": "tsc -p packages/shared-types && tsc -p packages/fraud-engine && tsc -p tests && pnpm --filter @scamshield/web typecheck",
+    "typecheck": "tsc -p packages/shared-types && tsc -p packages/fraud-engine && tsc -p tests && pnpm --filter @scamshield/browser-extension typecheck && pnpm --filter @scamshield/web typecheck",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "extension:build": "pnpm --filter @scamshield/browser-extension build",
+    "extension:dev": "pnpm --filter @scamshield/browser-extension dev",
+    "extension:test:e2e": "playwright test -c playwright.extension.config.ts",
     "preview": "node scripts/serve-web.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

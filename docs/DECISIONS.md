@@ -1,5 +1,11 @@
 # Decisions
 
+## Phase 6 uses an explicit-action Manifest V3 extension
+
+The extension reuses the existing URL rules with a small strict-TypeScript DOM interface and esbuild. It requests only `activeTab` and `storage`; it has no content scripts, host permissions or navigation listeners. Reading the current address and analyzing it are separate explicit actions. Warnings stay in the popup. This implements the roadmap's URL scope without adding persistent browsing access or inference/file-processing runtimes.
+
+A module service worker serializes local preferences and summary history, rechecks consent during saves and reads durable storage for each operation. Strict own-page RPCs carry summaries only. The same version 1 summary fields permit manual exchange with web/Android; storage and consent remain independent. `chrome.storage.local` uses trusted-context access, with no sync or application encryption. Signed rule updates remain Phase 7; store publication remains a separate release task.
+
 ## Phase 5 keeps model assessments separate from rule scores
 
 The first models are historical-data URL-phishing and English SMS-spam baselines. They have no calibrated current-world fraud probability. Successful inference adds bounded metadata and uses result method `hybrid`, while score/category/indicators remain entirely rule-derived. Model execution starts optional. Missing or incompatible models retain explained rules-only results.

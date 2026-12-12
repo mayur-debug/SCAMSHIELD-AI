@@ -19,5 +19,6 @@ export default defineConfig([
     "apps/web/public/models/**",
     "playwright-report/**",
     "test-results/**",
+    "apps/browser-extension/dist/**",
   ]),
 ]);

@@ -1,0 +1,20 @@
+{
+  "name": "@scamshield/browser-extension",
+  "version": "0.6.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --watch",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@scamshield/fraud-engine": "workspace:*",
+    "@scamshield/shared-types": "workspace:*",
+    "zod": "^4"
+  },
+  "devDependencies": {
+    "@types/chrome": "0.3.10",
+    "esbuild": "0.28.2"
+  }
+}

@@ -1,5 +1,7 @@
 # Testing
 
+Phase 6 adds URL-fixture, extension message/storage/consent and strict import unit tests to `pnpm test`. Run `pnpm extension:build`, install isolated Chromium with `pnpm exec playwright install chromium --no-shell`, then run `pnpm extension:test:e2e`. The dedicated configuration uses fresh extension profiles and no web server. Scenarios cover offline scanning, no outbound requests, permissions and real toolbar `activeTab` grants, summary privacy, imports/exports/deletion, concurrent settings, expiry, corruption, worker restart, simulated storage-write failure and automated accessibility/layout checks. Headless tests inspect the popup as an extension page; native toolbar-bubble appearance remains a manual check. See [the extension guide](BROWSER_EXTENSION.md) and [actual results](PROGRESS.md).
+
 Phase 5 adds `.\ai\.venv\Scripts\python.exe -m pytest ai/tests -q`, Ruff checks, `node scripts/check-models.mjs`, Kotlin feature fixtures and Android ONNX parity/UI tests. Browser scenarios cover optional offline models, corrupt-asset fallback, cancellation, hybrid-summary privacy and clearing the ML cache. The Python pipeline evaluates grouped held-out data; synthetic portability cases are excluded from accuracy claims. See [the ML pipeline](ML_PIPELINE.md) and [progress](PROGRESS.md) for actual results.
 
 Android checks use `.\scripts\android.ps1 :engine:test :app:testDebugUnitTest :app:lintDebug :app:assembleDebug`. Kotlin tests consume the same versioned accepted/rejected vectors as TypeScript and verify summary import, retention and content exclusion. Instrumentation tests cover the Android ICU adapter, manifest permissions, Keystore storage, bundled OCR/QR, isolated PDFs and Compose scan/history flows. Run `.\scripts\android.ps1 :app:connectedDebugAndroidTest` with a dedicated API 35+ device running. See [Android setup](ANDROID_ARCHITECTURE.md) and [actual results](PROGRESS.md).
@@ -15,7 +17,7 @@ pnpm build
 pnpm test:e2e
 ```
 
-The type check includes the result contract, engine and web app. Generated static output and vendor assets are excluded from source checking.
+The type check includes the result contract, engine, web app, extension and browser test sources. Generated static output, extension bundles and vendor assets are excluded from source checking.
 
 Vitest covers the summary contract, shared engine fixtures, rule configuration, malformed inputs, score boundaries, bounded file policies, inert QR payloads, strict history imports, retention and summary privacy. Accepted and rejected engine cases remain in `resources/test-vectors/analysis.v1.json`. Their expected outputs are maintained independently of the implementation.
 

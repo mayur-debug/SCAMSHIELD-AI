@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ScamShield AI — URL scanner</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="popup.js"></script>
+  </head>
+  <body class="popup">
+    <header class="brand">
+      <img src="icon.png" width="34" height="34" alt="" />
+      <div>
+        <strong>ScamShield <span>AI</span></strong>
+        <p>PRIVATE BY DESIGN</p>
+      </div>
+      <span class="local-tag">● Offline</span>
+    </header>
+    <main>
+      <p class="eyebrow">A MOMENT TO DOUBLE-CHECK</p>
+      <h1>Look before you click.</h1>
+      <p class="muted">
+        Check a link with local rules. The destination is never opened.
+      </p>
+      <form id="scan-form" novalidate>
+        <label for="url">URL to check</label>
+        <textarea
+          id="url"
+          rows="3"
+          maxlength="8192"
+          placeholder="https://example.com"
+          spellcheck="false"
+          autocomplete="off"
+          autocapitalize="off"
+          aria-describedby="url-help"
+        ></textarea>
+        <p id="url-help" class="hint">
+          Paste a link, or review the current tab’s address below. Up to 8,192
+          characters.
+        </p>
+        <button id="current-tab" type="button" class="secondary full">
+          Use current tab URL
+        </button>
+        <button type="submit" class="primary full">
+          Analyze URL <span aria-hidden="true">→</span>
+        </button>
+      </form>
+      <p id="status" role="status" class="status"></p>
+      <section id="result" aria-labelledby="result-title" hidden></section>
+    </main>
+    <footer>
+      <p id="history-status">History is off by default. No URLs are saved.</p>
+      <button id="settings" class="text-button">
+        History &amp; settings <span aria-hidden="true">↗</span></button
+      ><small>Heuristic scores, not a guarantee of safety.</small>
+    </footer>
+  </body>
+</html>

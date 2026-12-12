@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "ScamShield AI — Local URL Scanner",
+  "short_name": "ScamShield AI",
+  "version": "0.6.0",
+  "minimum_chrome_version": "114",
+  "description": "Review a URL with explainable offline rules. No accounts, tracking or automatic browsing collection.",
+  "permissions": ["activeTab", "storage"],
+  "action": {
+    "default_title": "Scan a URL with ScamShield AI",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icon.png", "32": "icon.png" }
+  },
+  "icons": { "48": "icon.png", "128": "icon.png" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "options_page": "options.html",
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  }
+}

@@ -1,5 +1,7 @@
 # Privacy
 
+The Phase 6 extension scans manually supplied or explicitly reviewed current-tab URLs with local rules. It requests only `activeTab` and `storage`, has no content scripts or host permissions, and makes no outbound connections. URLs stay in popup memory and never enter extension messages, saved history or exports. Independent default-off history and preferences use trusted-context `chrome.storage.local`, without sync or application encryption. Disabling history deletes summaries; retention runs on use, and clear/reset/export/import controls are available. See [extension privacy and limits](BROWSER_EXTENSION.md).
+
 The following sections describe the web app. Native Android has the same default-off summary policy and adds Keystore encryption, disabled backups and an application manifest without network permissions. It accepts manually shared content and document-picker grants, and requests camera permission only for QR capture. Original inputs remain in memory; temporary PDFs are deleted after processing. See [Android storage and processing boundaries](ANDROID_ARCHITECTURE.md).
 
 All seven scanners process user-selected content locally. The app has no account, telemetry, third-party fonts or content-submission endpoint. Public application assets load from the hosting origin.

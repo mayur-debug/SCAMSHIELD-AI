@@ -2,5 +2,6 @@ packages:
   - apps/*
   - packages/*
 allowBuilds:
+  esbuild: true
   protobufjs: false
   tesseract.js: false

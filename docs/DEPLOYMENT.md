@@ -1,5 +1,7 @@
 # Deployment
 
+The Phase 6 extension is a separate local build: `pnpm extension:build` writes `apps/browser-extension/dist`. Load that folder through Chrome/Edge's **Load unpacked** developer-mode action. It stays available after VS Code closes and needs no preview server. Rebuild and reload after edits. No store submission or publication is performed. See [the extension guide](BROWSER_EXTENSION.md).
+
 Native APK build and USB installation commands are in [the Android guide](ANDROID_ARCHITECTURE.md). The debug APK is for local testing. Release signing credentials, store preparation and publication are separate tasks; no signing secret is committed.
 
 Phase 5 builds also prepare same-origin ONNX runtime files and the evaluated model bundle. The shared models and attribution are copied from `resources/models`. Publish those generated public files with the full static export. Optional “Prepare ML assets offline” caches them separately from OCR/PDF tools. The build still prepares local processing assets and runs static finalization; no model server is introduced. Training and model provenance are documented in [the ML guide](ML_PIPELINE.md).

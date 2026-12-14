@@ -1,0 +1,158 @@
+{
+  "version": "1.0.0",
+  "languages": {
+    "en": {
+      "name": "English",
+      "title": "Offline guidance assistant",
+      "languageLabel": "Guidance language",
+      "topicLabel": "What would you like help with?",
+      "why": "Why pause?",
+      "verify": "Verify independently",
+      "protect": "Precautions",
+      "reportTitle": "Reporting in India",
+      "report": "For financial cyber fraud in India, contact your bank through a verified channel and call 1930 promptly. Other cybercrime complaints can be made at cybercrime.gov.in. Preserve evidence securely; this app does not submit reports or guarantee recovery.",
+      "disclaimer": "Fixed educational templates, not a chatbot, legal advice or a safety verdict. Hindi/Gujarati coverage is an initial phrase-rule baseline; translations and regional wording need independent review. English salary rules and OCR remain limited.",
+      "noMatch": "No configured indicator matched. That does not establish safety.",
+      "topics": {
+        "general": {
+          "title": "Unexpected request",
+          "why": "An unexpected request can exploit trust even when no configured rule matches.",
+          "verify": "Find the organization’s official contact independently of the message and confirm the claim.",
+          "protect": "Pause, share no sensitive information, and ask a trusted person if you feel pressured."
+        },
+        "credentials": {
+          "title": "OTP, passwords or identity",
+          "why": "Codes and credentials can authorize access or transactions. Identity documents can be misused.",
+          "verify": "Contact the service through its official app or a separately verified contact; do not use supplied contact details.",
+          "protect": "Keep OTPs, passwords and UPI PINs private. If shared, use the service’s verified recovery and security controls promptly."
+        },
+        "payment": {
+          "title": "Payment or investment",
+          "why": "Pressure to transfer money or promises of guaranteed returns are warning signs, not proof of fraud.",
+          "verify": "Check the payee, purpose and offer through an independent trusted source before paying.",
+          "protect": "Receiving money does not require approving a debit or sharing a UPI PIN. Review every payment authorization."
+        },
+        "job": {
+          "title": "Job or internship offer",
+          "why": "Upfront fees, guaranteed selection and unusual pay claims deserve independent checking.",
+          "verify": "Find the employer’s official careers page and confirm the recruiter and vacancy independently.",
+          "protect": "Pause fee payments and document sharing until the employer and terms are verified."
+        },
+        "links": {
+          "title": "Links, files or remote access",
+          "why": "A familiar logo, HTTPS or a low score cannot establish the destination’s identity.",
+          "verify": "Use a known official app or an address you find independently; inspect the actual host and file source.",
+          "protect": "Do not install remote-access tools or enable document features at an unexpected sender’s request."
+        },
+        "pressure": {
+          "title": "Threats or urgency",
+          "why": "Urgency and threats can discourage independent checking. The app cannot determine whether a claim is genuine.",
+          "verify": "Pause the conversation and confirm through independently found official contacts or a trusted person.",
+          "protect": "Do not send money or credentials under pressure. Preserve evidence privately and seek appropriate local assistance."
+        }
+      }
+    },
+    "hi": {
+      "name": "हिन्दी",
+      "title": "ऑफलाइन सुरक्षा मार्गदर्शन",
+      "languageLabel": "मार्गदर्शन की भाषा",
+      "topicLabel": "आपको किस विषय में मदद चाहिए?",
+      "why": "क्यों रुकें?",
+      "verify": "स्वतंत्र रूप से जाँचें",
+      "protect": "सावधानियाँ",
+      "reportTitle": "भारत में शिकायत",
+      "report": "भारत में वित्तीय साइबर धोखाधड़ी होने पर सत्यापित माध्यम से बैंक से संपर्क करें और तुरंत 1930 पर कॉल करें। अन्य साइबर अपराधों की शिकायत cybercrime.gov.in पर की जा सकती है। सबूत सुरक्षित रखें। यह ऐप शिकायत नहीं भेजता और पैसे वापस मिलने की गारंटी नहीं देता।",
+      "disclaimer": "यह तय शैक्षिक सामग्री है, चैटबॉट, कानूनी सलाह या सुरक्षा का प्रमाण नहीं। हिन्दी और गुजराती के नियम शुरुआती वाक्यांशों पर आधारित हैं। अनुवाद और क्षेत्रीय भाषा की स्वतंत्र समीक्षा आवश्यक है। वेतन के अंग्रेज़ी नियम और OCR सीमित हैं।",
+      "noMatch": "कोई तय संकेत नहीं मिला। इससे सुरक्षा सिद्ध नहीं होती।",
+      "topics": {
+        "general": {
+          "title": "अनपेक्षित अनुरोध",
+          "why": "अनपेक्षित अनुरोध आपके भरोसे का दुरुपयोग कर सकता है, भले ही कोई नियम न मिले।",
+          "verify": "संदेश से अलग संस्था का आधिकारिक संपर्क खोजें और दावे की पुष्टि करें।",
+          "protect": "रुकें, निजी जानकारी न दें और दबाव होने पर किसी भरोसेमंद व्यक्ति से बात करें।"
+        },
+        "credentials": {
+          "title": "ओटीपी, पासवर्ड या पहचान",
+          "why": "कोड और पासवर्ड से खाते या लेनदेन की अनुमति मिल सकती है। पहचान के दस्तावेजों का दुरुपयोग हो सकता है।",
+          "verify": "आधिकारिक ऐप या अलग से सत्यापित संपर्क का उपयोग करें, संदेश में दिए संपर्क का नहीं।",
+          "protect": "ओटीपी, पासवर्ड और यूपीआई पिन निजी रखें। साझा हो जाने पर सेवा के सत्यापित सुरक्षा और खाता पुनर्प्राप्ति उपाय अपनाएँ।"
+        },
+        "payment": {
+          "title": "भुगतान या निवेश",
+          "why": "पैसे भेजने का दबाव और तय मुनाफे के वादे चेतावनी संकेत हैं, धोखाधड़ी का प्रमाण नहीं।",
+          "verify": "भुगतान से पहले प्राप्तकर्ता, कारण और प्रस्ताव की स्वतंत्र विश्वसनीय स्रोत से जाँच करें।",
+          "protect": "पैसे प्राप्त करने के लिए डेबिट की अनुमति देना या यूपीआई पिन साझा करना आवश्यक नहीं। हर भुगतान अनुमति ध्यान से पढ़ें।"
+        },
+        "job": {
+          "title": "नौकरी या इंटर्नशिप",
+          "why": "पहले शुल्क माँगना, चयन की गारंटी और असामान्य वेतन की स्वतंत्र जाँच जरूरी है।",
+          "verify": "नियोक्ता की आधिकारिक करियर वेबसाइट खोजें और भर्ती करने वाले तथा रिक्ति की पुष्टि करें।",
+          "protect": "नियोक्ता और शर्तों की पुष्टि होने तक शुल्क न दें और दस्तावेज साझा न करें।"
+        },
+        "links": {
+          "title": "लिंक, फाइल या रिमोट एक्सेस",
+          "why": "परिचित लोगो, HTTPS या कम स्कोर से पहचान सिद्ध नहीं होती।",
+          "verify": "आधिकारिक ऐप या स्वतंत्र रूप से मिले पते का उपयोग करें। असली होस्ट और फाइल के स्रोत की जाँच करें।",
+          "protect": "अनपेक्षित अनुरोध पर रिमोट एक्सेस ऐप इंस्टॉल न करें और दस्तावेज की विशेषताएँ चालू न करें।"
+        },
+        "pressure": {
+          "title": "धमकी या जल्दबाजी",
+          "why": "धमकी और जल्दबाजी स्वतंत्र जाँच से रोक सकती हैं। ऐप दावे की सत्यता तय नहीं कर सकता।",
+          "verify": "बातचीत रोकें और स्वतंत्र आधिकारिक संपर्क या भरोसेमंद व्यक्ति से पुष्टि करें।",
+          "protect": "दबाव में पैसे या निजी जानकारी न दें। सबूत निजी रूप से सुरक्षित रखें और उचित स्थानीय सहायता लें।"
+        }
+      }
+    },
+    "gu": {
+      "name": "ગુજરાતી",
+      "title": "ઓફલાઇન સુરક્ષા માર્ગદર્શન",
+      "languageLabel": "માર્ગદર્શનની ભાષા",
+      "topicLabel": "તમને કયા વિષયમાં મદદ જોઈએ છે?",
+      "why": "શા માટે થોભવું?",
+      "verify": "સ્વતંત્ર રીતે ચકાસો",
+      "protect": "સાવચેતીઓ",
+      "reportTitle": "ભારતમાં ફરિયાદ",
+      "report": "ભારતમાં નાણાકીય સાઇબર છેતરપિંડી થાય તો ચકાસેલા માધ્યમથી બેંકનો સંપર્ક કરો અને તરત 1930 પર કૉલ કરો. અન્ય સાઇબર ગુનાની ફરિયાદ cybercrime.gov.in પર કરી શકાય છે. પુરાવા સુરક્ષિત રાખો. આ એપ ફરિયાદ મોકલતી નથી કે પૈસા પાછા મળવાની ખાતરી આપતી નથી.",
+      "disclaimer": "આ નક્કી કરેલી શૈક્ષણિક સામગ્રી છે, ચેટબોટ, કાનૂની સલાહ કે સુરક્ષાનો પુરાવો નથી. હિન્દી અને ગુજરાતી નિયમો પ્રારંભિક શબ્દસમૂહો પર આધારિત છે. અનુવાદ અને પ્રાદેશિક ભાષાની સ્વતંત્ર સમીક્ષા જરૂરી છે. અંગ્રેજી પગારના નિયમો અને OCR મર્યાદિત છે.",
+      "noMatch": "કોઈ નક્કી કરેલો સંકેત મળ્યો નથી. તેથી સુરક્ષા સાબિત થતી નથી.",
+      "topics": {
+        "general": {
+          "title": "અણધારી વિનંતી",
+          "why": "કોઈ નિયમ ન મળે તો પણ અણધારી વિનંતી તમારા વિશ્વાસનો દુરુપયોગ કરી શકે છે.",
+          "verify": "સંદેશથી અલગ સંસ્થાનો સત્તાવાર સંપર્ક શોધીને દાવાની ખાતરી કરો.",
+          "protect": "થોભો, ખાનગી માહિતી આપશો નહીં અને દબાણ લાગે તો વિશ્વાસુ વ્યક્તિ સાથે વાત કરો."
+        },
+        "credentials": {
+          "title": "ઓટીપી, પાસવર્ડ કે ઓળખ",
+          "why": "કોડ અને પાસવર્ડ ખાતા અથવા વ્યવહારની મંજૂરી આપી શકે છે. ઓળખના દસ્તાવેજોનો દુરુપયોગ થઈ શકે છે.",
+          "verify": "સત્તાવાર એપ અથવા અલગથી ચકાસેલો સંપર્ક વાપરો; સંદેશમાં આપેલો સંપર્ક નહીં.",
+          "protect": "ઓટીપી, પાસવર્ડ અને યુપીઆઈ પિન ખાનગી રાખો. આપી દીધા હોય તો સેવાના ચકાસેલા સુરક્ષા અને ખાતું પુનઃપ્રાપ્ત કરવાના ઉપાયો વાપરો."
+        },
+        "payment": {
+          "title": "ચુકવણી કે રોકાણ",
+          "why": "પૈસા મોકલવાનું દબાણ અને નક્કી નફાના વચનો ચેતવણીના સંકેતો છે, છેતરપિંડીનો પુરાવો નથી.",
+          "verify": "ચૂકવતા પહેલાં પ્રાપ્તકર્તા, કારણ અને ઓફર સ્વતંત્ર વિશ્વસનીય સ્ત્રોતથી ચકાસો.",
+          "protect": "પૈસા મેળવવા માટે ડેબિટ મંજૂર કરવું કે યુપીઆઈ પિન આપવો જરૂરી નથી. દરેક ચુકવણીની મંજૂરી ધ્યાનથી વાંચો."
+        },
+        "job": {
+          "title": "નોકરી કે ઇન્ટર્નશિપ",
+          "why": "આગોતરી ફી, પસંદગીની ગેરંટી અને અસામાન્ય પગારની સ્વતંત્ર ચકાસણી જરૂરી છે.",
+          "verify": "નોકરીદાતાની સત્તાવાર કારકિર્દી વેબસાઇટ શોધીને ભરતી કરનાર અને ખાલી જગ્યાની ખાતરી કરો.",
+          "protect": "નોકરીદાતા અને શરતોની ખાતરી થાય ત્યાં સુધી ફી ચૂકવશો નહીં અને દસ્તાવેજો આપશો નહીં."
+        },
+        "links": {
+          "title": "લિંક, ફાઇલ કે રિમોટ એક્સેસ",
+          "why": "ઓળખીતો લોગો, HTTPS કે ઓછો સ્કોર ઓળખ સાબિત કરતા નથી.",
+          "verify": "સત્તાવાર એપ કે સ્વતંત્ર રીતે મળેલું સરનામું વાપરો. સાચા હોસ્ટ અને ફાઇલના સ્ત્રોતને ચકાસો.",
+          "protect": "અણધારી વિનંતી પર રિમોટ એક્સેસ એપ ઇન્સ્ટોલ કરશો નહીં અને દસ્તાવેજની વિશેષતાઓ ચાલુ કરશો નહીં."
+        },
+        "pressure": {
+          "title": "ધમકી કે ઉતાવળ",
+          "why": "ધમકી અને ઉતાવળ સ્વતંત્ર ચકાસણી અટકાવી શકે છે. એપ દાવો સાચો છે કે નહીં તે નક્કી કરી શકતી નથી.",
+          "verify": "વાતચીત થોભાવો અને સ્વતંત્ર સત્તાવાર સંપર્ક કે વિશ્વાસુ વ્યક્તિ પાસેથી ખાતરી કરો.",
+          "protect": "દબાણમાં પૈસા કે ખાનગી માહિતી આપશો નહીં. પુરાવા ખાનગી રીતે સાચવો અને યોગ્ય સ્થાનિક મદદ લો."
+        }
+      }
+    }
+  }
+}

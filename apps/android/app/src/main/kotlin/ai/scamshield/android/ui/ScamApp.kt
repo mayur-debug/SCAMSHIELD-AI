@@ -41,7 +41,7 @@ fun ScamApp(model: ScamViewModel, state: ScanUiState) {
     }
     LaunchedEffect(state.sharedNonce) { if (state.sharedNonce > 0) nav.navigate("scan") { launchSingleTop = true } }
     Scaffold(
-        topBar = { TopAppBar(title = { Column { Text("ScamShield AI"); Text("Local English rules · " + model.engine.spec.version, style = MaterialTheme.typography.labelMedium) } }) },
+        topBar = { TopAppBar(title = { Column { Text("ScamShield AI"); Text("Local EN / हिन्दी / ગુજરાતી rules · " + model.engine.spec.version, style = MaterialTheme.typography.labelMedium) } }) },
         bottomBar = {
             NavigationBar {
                 listOf("home" to Icons.Default.Home, "scan" to Icons.Default.Search, "history" to Icons.AutoMirrored.Filled.List, "learn" to Icons.Default.Info, "settings" to Icons.Default.Settings).forEach { (route, icon) ->
@@ -73,6 +73,7 @@ fun ScamApp(model: ScamViewModel, state: ScanUiState) {
             composable("scan") { ScanScreen(model, state) }
             composable("history") { HistoryScreen(model, state) }
             composable("learn") { Screen {
+                GuidancePanel(model,state)
                 Text("Fraud awareness", style = MaterialTheme.typography.headlineMedium)
                 listOf(
                     "Protect credentials" to "Keep passwords, one-time codes, UPI PINs and banking credentials private.",
@@ -169,6 +170,7 @@ fun ScanScreen(model: ScamViewModel, state: ScanUiState) {
         }
         state.result?.let { result ->
             ResultPanel(result)
+            GuidancePanel(model,state,result)
             OutlinedButton(onClick = { export.launch("scamshield-result.json") }) { Text("Export result JSON") }
         }
     }
@@ -195,6 +197,7 @@ fun ResultPanel(result: AnalysisResult) {
         Text("Limitations", style = MaterialTheme.typography.titleMedium)
         result.limitations.forEach { Text("• " + it, style = MaterialTheme.typography.bodySmall) }
         Text("Engine " + result.engineVersion + " · " + result.analyzedAt, style = MaterialTheme.typography.bodySmall)
+        Text("Rule pack " + (result.rulePackVersion ?: "legacy"), style = MaterialTheme.typography.bodySmall)
     }
 }
 
@@ -232,8 +235,16 @@ fun HistoryScreen(model: ScamViewModel, state: ScanUiState) {
 fun SettingsScreen(model: ScamViewModel, state: ScanUiState) {
     val settings = state.local.settings
     var confirming by remember { mutableStateOf(false) }
+    val rulesImport = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { it?.let(model::importRules) }
     Screen {
         Text("Privacy settings", style = MaterialTheme.typography.headlineMedium)
+        Panel("Signed offline rule updates") {
+            Text(state.ruleStatus)
+            Text("Import a signed rule file (128 KiB maximum). Signature, integrity, compatibility, dates and release sequence are verified locally. No download or upload occurs.")
+            OutlinedButton(onClick = { rulesImport.launch(arrayOf("application/json", "application/octet-stream")) }) { Text("Import signed rule file") }
+            OutlinedButton(onClick = model::restoreRules) { Text("Restore bundled rules") }
+            Text("Restoring bundled rules preserves rollback protection. Full data deletion removes the update and sequence record.", style = MaterialTheme.typography.bodySmall)
+        }
         Panel("Local history") {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text("Save future summaries", modifier = Modifier.weight(1f))
@@ -257,7 +268,7 @@ fun SettingsScreen(model: ScamViewModel, state: ScanUiState) {
         }
         Panel("About") {
             Text("ScamShield AI · Android MVP")
-            Text("Engine " + model.engine.spec.version + " uses English rules with uncalibrated scores. OCR, QR and optional URL/SMS classifiers are bundled for local use.")
+            Text("Engine " + model.engine.spec.version + " uses English rules and initial Hindi/Gujarati phrase rules with uncalibrated scores. OCR is English only. Optional URL/SMS classifiers are bundled for local use.")
             Text("Android native code has no network permission. Detection accuracy and multilingual performance have not been measured.")
         }
         Notice(state)

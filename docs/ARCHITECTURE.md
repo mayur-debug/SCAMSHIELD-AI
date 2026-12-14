@@ -1,5 +1,7 @@
 # Architecture
 
+Phase 7 adds shared bounded Hindi/Gujarati phrase data and three-language guidance templates. Engine 0.7.0 merges regional indicators with the existing English rules and records `rulePackVersion` separately. A common signed-data contract, public trust record and fixtures support local file imports in TypeScript and Kotlin. Web Locks, the extension worker queue and Android `AtomicFile`/mutex serialize their respective state. No updater fetches data or submits content. See [advanced architecture and limits](ADVANCED_FEATURES.md).
+
 ```text
 apps/web                 Next.js App Router and static UI
 apps/browser-extension   Manifest V3 popup, settings and storage service worker

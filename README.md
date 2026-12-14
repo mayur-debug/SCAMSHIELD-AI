@@ -6,6 +6,8 @@ The web MVP checks URLs, messages, emails, recruitment offers, selected screensh
 
 ## Run locally
 
+Phase 7 adds initial Hindi/Gujarati phrase detection, an English/Hindi/Gujarati offline guidance assistant and manual signed-rule imports across web, Android and the extension. These are uncalibrated rule baselines; regional accuracy and translation review are pending. See [advanced features and signing](docs/ADVANCED_FEATURES.md).
+
 The Manifest V3 browser extension adds manual/current-tab URL checks with shared offline rules, configurable popup warnings and opt-in summary history. It requests only `activeTab` and `storage`. Build with `pnpm extension:build`, then load `apps/browser-extension/dist` as an unpacked extension in Chrome or Edge. See [the extension guide](docs/BROWSER_EXTENSION.md) for installation and testing.
 
 Use Node.js 24 and pnpm 11.25.0. If pnpm is unavailable, use `npm install --global pnpm@11.25.0`.
@@ -33,6 +35,7 @@ The build writes static output to `apps/web/out`. Run `pnpm preview` and open [t
 - [Architecture](docs/ARCHITECTURE.md)
 - [Android setup, APK and architecture](docs/ANDROID_ARCHITECTURE.md)
 - [Browser extension setup and privacy](docs/BROWSER_EXTENSION.md)
+- [Multilingual guidance and signed offline updates](docs/ADVANCED_FEATURES.md)
 - [Offline ML training, evaluation and inference](docs/ML_PIPELINE.md)
 - [Datasets and provenance](docs/DATASETS.md)
 - [Roadmap and current status](docs/ROADMAP.md)

@@ -1,5 +1,13 @@
 # Decisions
 
+## Phase 7 accepts bounded signed data through explicit imports
+
+User-approved local-file imports verify a bundled P-256 public key, domain-separated SHA-256/ECDSA signature, payload integrity, compatible engine version, dates, strict field/size limits and a monotonically increasing sequence. The private signing identity is outside the OneDrive workspace with restricted Windows permissions. Updates can change known indicator weights and Hindi/Gujarati phrase data; executable algorithms, English patterns, limits, models, external URLs and arbitrary regexes stay outside the update surface. This avoids adding a network permission, service or code-update mechanism.
+
+Restore selects bundled rules while preserving the sequence watermark. Full data deletion resets it; no local-only mechanism can prevent privileged profile rollback or clock changes. Active saved envelopes are reverified before use and invalid/expired ones fall back with an explicit limitation. Native state serialization retains required `active: null` metadata. The additive optional summary field `rulePackVersion` records provenance while leaving old summaries valid.
+
+Hindi/Gujarati matching and translated educational guidance use shared fixed resources and synthetic consistency tests. The assistant has topic/language choices without free-form chat, submission storage or LLM inference. English SMS ML is skipped for Hindi/Gujarati script. Human review and labeled regional evaluation remain necessary before accuracy or production-readiness claims.
+
 ## Phase 6 uses an explicit-action Manifest V3 extension
 
 The extension reuses the existing URL rules with a small strict-TypeScript DOM interface and esbuild. It requests only `activeTab` and `storage`; it has no content scripts, host permissions or navigation listeners. Reading the current address and analyzing it are separate explicit actions. Warnings stay in the popup. This implements the roadmap's URL scope without adding persistent browsing access or inference/file-processing runtimes.

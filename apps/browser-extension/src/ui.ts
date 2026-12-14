@@ -16,7 +16,7 @@ export function node<K extends keyof HTMLElementTagNameMap>(
   if (className) item.className = className;
   return item;
 }
-export async function request(message: Request) {
+export async function requestRaw(message: Request) {
   let response: Response;
   try {
     response = (await chrome.runtime.sendMessage(message)) as Response;
@@ -27,7 +27,10 @@ export async function request(message: Request) {
   }
   if (!response?.ok)
     throw new Error(response?.error ?? "Extension request failed.");
-  return decodeState(response.state);
+  return response;
+}
+export async function request(message: Request) {
+  return decodeState((await requestRaw(message)).state);
 }
 export function applyTheme(theme: Preferences["theme"]) {
   document.documentElement.dataset.theme = theme;

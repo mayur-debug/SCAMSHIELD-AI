@@ -105,6 +105,34 @@
         </p>
         <div id="history" class="history-list"></div>
       </section>
+      <section class="reset-section" aria-labelledby="guidance-heading">
+        <h2 id="guidance-heading">Guidance language</h2>
+        <label for="guidance-language">Offline guidance language</label>
+        <select id="guidance-language">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="gu">ગુજરાતી</option>
+        </select>
+      </section>
+      <section class="card history-card" aria-labelledby="rules-heading">
+        <h2 id="rules-heading">Signed offline rule updates</h2>
+        <p id="rules-info" class="hint">Bundled rules active.</p>
+        <label for="rule-file">Import signed rule file (128 KiB maximum)</label
+        ><input id="rule-file" type="file" accept=".json,application/json" />
+        <p class="hint">
+          The publisher signature, integrity, compatibility, dates and release
+          sequence are checked locally. No download or upload occurs. Updates
+          contain bounded rule data, never executable code.
+        </p>
+        <button id="rules-restore" class="secondary">
+          Restore bundled rules
+        </button>
+        <p id="rules-status" role="status"></p>
+        <p class="hint">
+          Restoring defaults preserves rollback protection. Reset local data
+          also removes the update and its sequence record.
+        </p>
+      </section>
       <section class="reset-section" aria-labelledby="reset-heading">
         <h2 id="reset-heading">Start fresh</h2>
         <p class="muted">

@@ -19,6 +19,11 @@ export const summarySchema = z
       .max(32)
       .regex(/^\d+\.\d+\.\d+$/u),
     method: z.enum(["rules", "hybrid"]),
+    rulePackVersion: z
+      .string()
+      .max(32)
+      .regex(/^\d+\.\d+\.\d+$/u)
+      .optional(),
     modelVersion: z
       .string()
       .max(32)
@@ -113,6 +118,9 @@ export function toSummary(result: AnalysisResult): ScanSummary {
     analyzedAt: result.analyzedAt,
     engineVersion: result.engineVersion,
     method: result.method,
+    ...(result.rulePackVersion
+      ? { rulePackVersion: result.rulePackVersion }
+      : {}),
     ...(result.modelVersion ? { modelVersion: result.modelVersion } : {}),
   });
 }
@@ -141,6 +149,7 @@ export function exportCsv(scans: ScanSummary[]): string {
       "method",
       "indicatorIds",
       "modelVersion",
+      "rulePackVersion",
     ],
     ...scans.map((scan) => [
       scan.id,
@@ -152,6 +161,7 @@ export function exportCsv(scans: ScanSummary[]): string {
       scan.method,
       scan.indicatorIds.join(" "),
       scan.modelVersion ?? "",
+      scan.rulePackVersion ?? "",
     ]),
   ];
   return rows

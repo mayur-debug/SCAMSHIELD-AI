@@ -1,0 +1,246 @@
+{
+  "format": 1,
+  "description": "Synthetic functional checks, not an accuracy benchmark. Regional and native-speaker review is pending.",
+  "vectors": [
+    {
+      "id": "hi-otp",
+      "language": "hi",
+      "scanType": "message",
+      "content": "अपना ओटीपी भेजें।",
+      "ids": ["text-otp-request"],
+      "score": 40
+    },
+    {
+      "id": "gu-otp",
+      "language": "gu",
+      "scanType": "message",
+      "content": "તમારો ઓટીપી મોકલો.",
+      "ids": ["text-otp-request"],
+      "score": 40
+    },
+    {
+      "id": "hi-order",
+      "language": "hi",
+      "scanType": "message",
+      "content": "बताएं अपना ओटीपी।",
+      "ids": ["text-otp-request"],
+      "score": 40
+    },
+    {
+      "id": "gu-order",
+      "language": "gu",
+      "scanType": "message",
+      "content": "મોકલો તમારો ઓટીપી.",
+      "ids": ["text-otp-request"],
+      "score": 40
+    },
+    {
+      "id": "hi-urgent",
+      "language": "hi",
+      "scanType": "message",
+      "content": "ओटीपी तुरंत भेजें।",
+      "ids": ["text-otp-request", "text-urgency"],
+      "score": 50
+    },
+    {
+      "id": "gu-urgent",
+      "language": "gu",
+      "scanType": "message",
+      "content": "ઓટીપી તાત્કાલિક મોકલો.",
+      "ids": ["text-otp-request", "text-urgency"],
+      "score": 50
+    },
+    {
+      "id": "hi-password",
+      "language": "hi",
+      "scanType": "email",
+      "content": "पासवर्ड साझा करें।",
+      "ids": ["text-password-request"],
+      "score": 40
+    },
+    {
+      "id": "gu-password",
+      "language": "gu",
+      "scanType": "email",
+      "content": "પાસવર્ડ શેર કરો.",
+      "ids": ["text-password-request"],
+      "score": 40
+    },
+    {
+      "id": "hi-bank",
+      "language": "hi",
+      "scanType": "message",
+      "content": "यूपीआई पिन बताएं।",
+      "ids": ["text-bank-request"],
+      "score": 40
+    },
+    {
+      "id": "gu-bank",
+      "language": "gu",
+      "scanType": "message",
+      "content": "યુપીઆઈ પિન જણાવો.",
+      "ids": ["text-bank-request"],
+      "score": 40
+    },
+    {
+      "id": "hi-identity",
+      "language": "hi",
+      "scanType": "message",
+      "content": "आधार कार्ड भेजें।",
+      "ids": ["text-identity-request"],
+      "score": 20
+    },
+    {
+      "id": "gu-identity",
+      "language": "gu",
+      "scanType": "message",
+      "content": "આધાર કાર્ડ મોકલો.",
+      "ids": ["text-identity-request"],
+      "score": 20
+    },
+    {
+      "id": "hi-payment",
+      "language": "hi",
+      "scanType": "message",
+      "content": "पैसे जमा करें।",
+      "ids": ["text-payment"],
+      "score": 20
+    },
+    {
+      "id": "gu-payment",
+      "language": "gu",
+      "scanType": "message",
+      "content": "પૈસા ટ્રાન્સફર કરો.",
+      "ids": ["text-payment"],
+      "score": 20
+    },
+    {
+      "id": "hi-negated",
+      "language": "hi",
+      "scanType": "message",
+      "content": "अपना ओटीपी मत भेजें।",
+      "ids": [],
+      "score": 0
+    },
+    {
+      "id": "gu-negated",
+      "language": "gu",
+      "scanType": "message",
+      "content": "ઓટીપી મોકલો નહીં.",
+      "ids": [],
+      "score": 0
+    },
+    {
+      "id": "hi-sentences",
+      "language": "hi",
+      "scanType": "message",
+      "content": "ओटीपी भेजें। पासवर्ड मत भेजें।",
+      "ids": ["text-otp-request"],
+      "score": 40
+    },
+    {
+      "id": "gu-sentences",
+      "language": "gu",
+      "scanType": "message",
+      "content": "ઓટીપી મોકલો. પાસવર્ડ મોકલો નહીં.",
+      "ids": ["text-otp-request"],
+      "score": 40
+    },
+    {
+      "id": "hi-job",
+      "language": "hi",
+      "scanType": "job-offer",
+      "content": "पंजीकरण शुल्क। नौकरी की गारंटी।",
+      "ids": ["job-fee", "job-guaranteed-selection"],
+      "score": 55
+    },
+    {
+      "id": "gu-job",
+      "language": "gu",
+      "scanType": "job-offer",
+      "content": "નોંધણી ફી. નોકરીની ગેરંટી.",
+      "ids": ["job-fee", "job-guaranteed-selection"],
+      "score": 55
+    },
+    {
+      "id": "hi-context",
+      "language": "hi",
+      "scanType": "message",
+      "content": "पंजीकरण शुल्क।",
+      "ids": [],
+      "score": 0
+    },
+    {
+      "id": "gu-context",
+      "language": "gu",
+      "scanType": "message",
+      "content": "નોંધણી ફી.",
+      "ids": [],
+      "score": 0
+    },
+    {
+      "id": "hi-threat",
+      "language": "hi",
+      "scanType": "message",
+      "content": "डिजिटल अरेस्ट।",
+      "ids": ["text-threat"],
+      "score": 20
+    },
+    {
+      "id": "gu-threat",
+      "language": "gu",
+      "scanType": "message",
+      "content": "ડિજિટલ અરેસ્ટ.",
+      "ids": ["text-threat"],
+      "score": 20
+    },
+    {
+      "id": "hi-investment",
+      "language": "hi",
+      "scanType": "message",
+      "content": "मुनाफे की गारंटी।",
+      "ids": ["text-investment"],
+      "score": 25
+    },
+    {
+      "id": "gu-investment",
+      "language": "gu",
+      "scanType": "message",
+      "content": "નફાની ગેરંટી.",
+      "ids": ["text-investment"],
+      "score": 25
+    },
+    {
+      "id": "mixed-dedupe",
+      "language": "hi",
+      "scanType": "message",
+      "content": "Please share otp. ओटीपी भेजें।",
+      "ids": ["text-otp-request"],
+      "score": 40
+    },
+    {
+      "id": "gu-mixed-script",
+      "language": "gu",
+      "scanType": "message",
+      "content": "upi pin મોકલો.",
+      "ids": ["text-bank-request"],
+      "score": 40
+    },
+    {
+      "id": "hi-ordinary",
+      "language": "hi",
+      "scanType": "message",
+      "content": "कल कार्यालय में बैठक है।",
+      "ids": [],
+      "score": 0
+    },
+    {
+      "id": "gu-ordinary",
+      "language": "gu",
+      "scanType": "message",
+      "content": "આવતી કાલે ઓફિસમાં બેઠક છે.",
+      "ids": [],
+      "score": 0
+    }
+  ]
+}

@@ -6,6 +6,12 @@ import {
   parseMailbox,
 } from "./input";
 import { assessText } from "./text";
+import {
+  assessMultilingual,
+  bundledRulePack,
+  type RulePack,
+} from "./multilingual";
+import { parseRulePack } from "./rule-updates";
 import { assessUrl, resemblesBrand } from "./url";
 import { scoreIndicators, validateWeights } from "./scoring";
 import {
@@ -18,6 +24,32 @@ export { InputValidationError } from "./input";
 export type { DetectionInput } from "./input";
 export { engineVersion, limits, ruleIds } from "./specification";
 export type { RuleId, WeightOverrides } from "./specification";
+export { bundledRulePack } from "./multilingual";
+export type { RulePack, LocalPattern, LanguageRules } from "./multilingual";
+export {
+  languages,
+  guidanceTopics,
+  guidanceContent,
+  guidance,
+  suggestedTopic,
+} from "./guidance";
+export type { Language, GuidanceTopic } from "./guidance";
+export {
+  maxRuleFileBytes,
+  maxRulePayloadBytes,
+  verifyRuleFile,
+  parseRulePack,
+  initialUpdateState,
+  parseUpdateState,
+  acceptRelease,
+  activeRulePack,
+} from "./rule-updates";
+export type {
+  TrustedKey,
+  SignedEnvelope,
+  RuleRelease,
+  UpdateState,
+} from "./rule-updates";
 export {
   extractModelFeatures,
   modelFeatureVersion,
@@ -28,6 +60,7 @@ export {
 
 export interface AnalysisOptions {
   weights?: WeightOverrides;
+  rulePack?: RulePack;
 }
 
 export function analyze(
@@ -37,13 +70,20 @@ export function analyze(
   const input = parseInput(value);
   if (
     !isRecord(options) ||
-    Object.keys(options).some((key) => key !== "weights")
+    Object.keys(options).some((key) => key !== "weights" && key !== "rulePack")
   ) {
     throw new InputValidationError("INVALID_WEIGHTS");
   }
-  const weights = validateWeights(
-    Object.hasOwn(options, "weights") ? options.weights : {},
-  );
+  const pack =
+    options.rulePack === undefined || options.rulePack === bundledRulePack
+      ? bundledRulePack
+      : parseRulePack(options.rulePack);
+  const weights = validateWeights({
+    ...pack.weights,
+    ...validateWeights(
+      Object.hasOwn(options, "weights") ? options.weights : {},
+    ),
+  });
   const indicatorIds: RuleId[] = [];
   const limitations = [
     "Rule-based analysis only. No machine-learning model was used.",
@@ -63,7 +103,10 @@ export function analyze(
     indicatorIds.push(...assessment.indicatorIds);
     limitations.push(
       ...assessment.limitations,
-      "English patterns and simple negation handling can miss context, obfuscation and other languages. Only HTTP(S) and www-prefixed links are extracted from text.",
+      "English, Hindi and Gujarati phrase rules are limited, uncalibrated baselines. Negation, mixed language, transliteration, dialect and context can be missed. Only HTTP(S) and www-prefixed links are extracted from text.",
+    );
+    indicatorIds.push(
+      ...assessMultilingual(input.content, input.scanType, pack),
     );
   }
   if (input.scanType === "email") {
@@ -102,6 +145,7 @@ export function analyze(
     ...scoreIndicators(indicatorIds, weights),
     analyzedAt: new Date().toISOString(),
     engineVersion,
+    rulePackVersion: pack.version,
     method: "rules",
     limitations: [...new Set(limitations)],
   };

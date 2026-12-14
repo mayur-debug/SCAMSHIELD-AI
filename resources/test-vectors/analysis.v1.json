@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "engineVersion": "0.2.0",
+  "engineVersion": "0.7.0",
   "description": "Synthetic functional examples. These fixtures do not measure detection accuracy.",
   "vectors": [
     {

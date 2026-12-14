@@ -14,8 +14,10 @@ import {
   friendlyCategory,
   node,
   request,
+  requestRaw,
 } from "./ui";
 import type { Request } from "./protocol";
+import { maxRuleFileBytes } from "@scamshield/fraud-engine";
 
 let state = defaults();
 let available = false;
@@ -33,6 +35,8 @@ function render() {
   retention.value = String(state.preferences.retentionDays);
   threshold.value = String(state.preferences.warningThreshold);
   theme.value = state.preferences.theme;
+  el<HTMLSelectElement>("guidance-language").value =
+    state.preferences.language ?? "en";
   for (const control of [
     historyEnabled,
     warningEnabled,
@@ -228,3 +232,64 @@ chrome.storage.onChanged.addListener((changes, area) => {
 });
 render();
 void refresh();
+el<HTMLSelectElement>("guidance-language").addEventListener(
+  "change",
+  (event) => {
+    void mutate(
+      {
+        type: "preferences",
+        patch: {
+          language: (event.target as HTMLSelectElement)
+            .value as Preferences["language"],
+        },
+      },
+      "Guidance language saved.",
+    );
+  },
+);
+async function refreshRules() {
+  try {
+    const response = await requestRaw({ type: "rules-get" });
+    if (response.rules)
+      el("rules-info").textContent =
+        `${response.rules.status} Pack ${response.rules.pack.version} · sequence ${response.rules.sequence ?? "unavailable"}`;
+  } catch {
+    el("rules-info").textContent =
+      "Rule settings are unavailable. Scanning can use bundled rules.";
+  }
+}
+el<HTMLInputElement>("rule-file").addEventListener("change", async (event) => {
+  const control = event.target as HTMLInputElement;
+  const file = control.files?.[0];
+  control.value = "";
+  if (!file) return;
+  if (file.size > maxRuleFileBytes) {
+    el("rules-status").textContent = "Rule files must be at most 128 KiB.";
+    return;
+  }
+  control.disabled = true;
+  try {
+    await requestRaw({ type: "rules-import", text: await file.text() });
+    el("rules-status").textContent =
+      "Verified rule update installed. Future scans will use it.";
+    await refreshRules();
+  } catch (error) {
+    el("rules-status").textContent = errorText(error);
+  } finally {
+    control.disabled = false;
+  }
+});
+el("rules-restore").addEventListener("click", async () => {
+  try {
+    await requestRaw({ type: "rules-restore" });
+    el("rules-status").textContent =
+      "Bundled rules restored. Older releases remain blocked.";
+    await refreshRules();
+  } catch (error) {
+    el("rules-status").textContent = errorText(error);
+  }
+});
+chrome.storage.onChanged.addListener(() => {
+  void refreshRules();
+});
+void refreshRules();

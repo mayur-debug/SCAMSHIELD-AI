@@ -6,9 +6,12 @@ import {
   friendlyCategory,
   node,
   request,
+  requestRaw,
 } from "./ui";
 import { currentTabUrl, scanUrl } from "./url-input";
 import type { AnalysisResult } from "@scamshield/shared-types";
+import { guidancePanel } from "./guidance-ui";
+import { bundledRulePack } from "@scamshield/fraud-engine";
 
 let preferences = defaults().preferences;
 let storageAvailable = false;
@@ -105,6 +108,10 @@ function render(analysis: AnalysisResult) {
     limits.append(node("li", limitation));
   details.append(limits);
   result.append(details);
+  result.append(
+    node("p", "Rule pack " + (analysis.rulePackVersion ?? "legacy"), "hint"),
+    guidancePanel(analysis, preferences.language ?? "en"),
+  );
   const clear = node("button", "Clear result", "secondary full");
   clear.type = "button";
   clear.addEventListener("click", () => {
@@ -121,8 +128,23 @@ el<HTMLFormElement>("scan-form").addEventListener("submit", async (event) => {
   result.hidden = true;
   result.replaceChildren();
   let analysis: AnalysisResult;
+  const value = input.value;
   try {
-    analysis = scanUrl(input.value);
+    let pack = bundledRulePack;
+    let ruleWarning = "";
+    try {
+      const response = await requestRaw({ type: "rules-get" });
+      if (response.rules) {
+        pack = response.rules.pack;
+        if (response.rules.sequence === null)
+          ruleWarning = response.rules.status;
+      }
+    } catch {
+      ruleWarning =
+        "Saved rule settings could not be read. Bundled rules were used.";
+    }
+    analysis = scanUrl(value, pack);
+    if (ruleWarning) analysis.limitations.push(ruleWarning);
   } catch {
     status.textContent =
       "Enter a valid HTTP(S) URL or domain (up to 8,192 characters). Private browser pages and other schemes are unsupported.";

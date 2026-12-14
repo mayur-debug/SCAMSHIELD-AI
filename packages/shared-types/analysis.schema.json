@@ -85,6 +85,11 @@
       "minLength": 1,
       "maxLength": 1000
     },
+    "rulePackVersion": {
+      "type": "string",
+      "maxLength": 32,
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
     "method": {
       "enum": ["rules", "hybrid"]
     },

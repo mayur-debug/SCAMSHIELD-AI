@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Shell } from "../ui";
+import { GuidanceAssistant } from "../guidance";
 export const metadata: Metadata = { title: "Fraud awareness" };
 const lessons = [
   [
@@ -36,6 +37,7 @@ export default function LearnPage() {
         templates.
       </p>
       <div className="learning-grid">
+        <GuidanceAssistant />
         {lessons.map(([title, text]) => (
           <article className="card" key={title}>
             <h2>{title}</h2>

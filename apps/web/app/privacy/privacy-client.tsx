@@ -7,6 +7,9 @@ import {
 } from "../history-store";
 import { useRuntime, clearOfflineData } from "../runtime";
 import { ThemeToggle } from "../theme";
+import { RuleControls } from "./rule-controls";
+import { clearRulesData } from "../../lib/rules-store";
+import { languageKey } from "../guidance";
 export function PrivacyClient() {
   const history = useHistory();
   const runtime = useRuntime();
@@ -36,6 +39,7 @@ export function PrivacyClient() {
   }
   return (
     <div className="settings-stack">
+      <RuleControls />
       <p className="intro">
         Scans run locally. Submitted text, selected files and decoded QR
         payloads are kept out of persistent history.
@@ -167,6 +171,9 @@ export function PrivacyClient() {
                   setStatus("");
                   try {
                     await clearStoredHistory();
+                    await clearRulesData();
+                    localStorage.removeItem(languageKey);
+                    window.dispatchEvent(new Event("scamshield-language"));
                     await clearOfflineData();
                     setStatus("Application data cleared.");
                     setConfirmClear(false);

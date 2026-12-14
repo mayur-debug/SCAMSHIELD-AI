@@ -23,6 +23,7 @@ export const summarySchema = z
     analyzedAt: z.iso.datetime(),
     engineVersion: version,
     method: z.enum(["rules", "hybrid"]),
+    rulePackVersion: version.optional(),
     modelVersion: version.optional(),
   })
   .refine((s) => (s.method === "hybrid") === (s.modelVersion !== undefined))
@@ -40,6 +41,7 @@ export const preferencesSchema = z.strictObject({
   warningEnabled: z.boolean(),
   warningThreshold: z.union([z.literal(26), z.literal(51), z.literal(76)]),
   theme: z.enum(["system", "light", "dark"]),
+  language: z.enum(["en", "hi", "gu"]).optional(),
 });
 export type Preferences = z.infer<typeof preferencesSchema>;
 const summariesSchema = z.array(summarySchema).max(maxHistory);
@@ -63,6 +65,7 @@ export function defaults(): ExtensionState {
       warningEnabled: true,
       warningThreshold: 51,
       theme: "system",
+      language: "en",
     },
     scans: [],
   };
@@ -118,6 +121,9 @@ export function toSummary(result: AnalysisResult): ScanSummary {
     analyzedAt: result.analyzedAt,
     engineVersion: result.engineVersion,
     method: result.method,
+    ...(result.rulePackVersion
+      ? { rulePackVersion: result.rulePackVersion }
+      : {}),
     ...(result.modelVersion ? { modelVersion: result.modelVersion } : {}),
   });
 }
@@ -146,6 +152,7 @@ export function exportCsv(scans: ScanSummary[]) {
       "method",
       "indicatorIds",
       "modelVersion",
+      "rulePackVersion",
     ],
     ...scans.map((s) => [
       s.id,
@@ -157,6 +164,7 @@ export function exportCsv(scans: ScanSummary[]) {
       s.method,
       s.indicatorIds.join(" "),
       s.modelVersion ?? "",
+      s.rulePackVersion ?? "",
     ]),
   ]
     .map((row) =>

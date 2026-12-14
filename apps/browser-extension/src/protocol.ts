@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { RulePack } from "@scamshield/fraud-engine";
 import {
   preferencesSchema,
   summarySchema,
@@ -7,6 +8,12 @@ import {
 } from "./policy";
 
 export const requestSchema = z.discriminatedUnion("type", [
+  z.strictObject({ type: z.literal("rules-get") }),
+  z.strictObject({
+    type: z.literal("rules-import"),
+    text: z.string().max(128 * 1024),
+  }),
+  z.strictObject({ type: z.literal("rules-restore") }),
   z.strictObject({ type: z.literal("get") }),
   z.strictObject({
     type: z.literal("preferences"),
@@ -23,7 +30,12 @@ export const requestSchema = z.discriminatedUnion("type", [
 ]);
 export type Request = z.infer<typeof requestSchema>;
 export type Response =
-  { ok: true; state: ExtensionState } | { ok: false; error: string };
+  | {
+      ok: true;
+      state: ExtensionState;
+      rules?: { pack: RulePack; status: string; sequence: number | null };
+    }
+  | { ok: false; error: string };
 export function trustedSender(
   id: string | undefined,
   url: string | undefined,

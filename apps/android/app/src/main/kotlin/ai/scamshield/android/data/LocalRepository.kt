@@ -21,7 +21,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 private val Context.privacyStore by preferencesDataStore(name = "scamshield_preferences", corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() })
-data class Settings(val historyEnabled: Boolean = false, val retentionDays: Int = 30, val theme: String = "system")
+data class Settings(val historyEnabled: Boolean = false, val retentionDays: Int = 30, val theme: String = "system", val language: String = "en")
 data class LocalState(val settings: Settings = Settings(), val history: List<ScanSummary> = emptyList(), val error: String? = null)
 
 class LocalRepository(private val context: Context, engine: FraudEngine) {
@@ -32,6 +32,7 @@ class LocalRepository(private val context: Context, engine: FraudEngine) {
     private val enabled = booleanPreferencesKey("history_enabled")
     private val retention = intPreferencesKey("retention_days")
     private val theme = stringPreferencesKey("theme")
+    private val language = stringPreferencesKey("guidance_language")
     private val pendingReset = booleanPreferencesKey("pending_reset")
     private val mutableState = MutableStateFlow(LocalState())
     val state: StateFlow<LocalState> = mutableState.asStateFlow()
@@ -69,7 +70,7 @@ class LocalRepository(private val context: Context, engine: FraudEngine) {
             context.privacyStore.edit { it.clear() }
             return LocalState()
         }
-        val settings = Settings(prefs[enabled] ?: false, (prefs[retention] ?: 30).takeIf { it in listOf(7,30,90) } ?: 30, prefs[theme] ?: "system")
+        val settings = Settings(prefs[enabled] ?: false, (prefs[retention] ?: 30).takeIf { it in listOf(7,30,90) } ?: 30, prefs[theme] ?: "system", prefs[language]?.takeIf { it in listOf("en","hi","gu") } ?: "en")
         val previous = readHistory()
         val kept = policy.merge(emptyList(), previous, settings.retentionDays)
         if (kept != previous) writeHistory(kept)
@@ -91,8 +92,12 @@ class LocalRepository(private val context: Context, engine: FraudEngine) {
             context.privacyStore.edit { prefs -> prefs[enabled] = historyEnabled; prefs[retention] = days; prefs[theme] = appearance }
             val kept = policy.merge(emptyList(), state.history, days)
             if (kept != state.history) writeHistory(kept)
-            state.copy(settings = Settings(historyEnabled, days, appearance), history = kept, error = null)
+            state.copy(settings = state.settings.copy(historyEnabled=historyEnabled,retentionDays=days,theme=appearance), history = kept, error = null)
         }
+    }
+    suspend fun language(code: String) {
+        require(code in listOf("en","hi","gu"))
+        transaction { state -> context.privacyStore.edit { it[language] = code }; state.copy(settings=state.settings.copy(language=code)) }
     }
     suspend fun save(result: AnalysisResult): Boolean {
         var saved = false

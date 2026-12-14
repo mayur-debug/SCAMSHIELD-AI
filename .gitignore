@@ -12,6 +12,9 @@ test-results/
 .env*
 *.jks
 *.keystore
+private.pem
+*.private.pem
+.rule-signing/
 local.properties
 .toolchains/
 apps/android/.gradle/

@@ -1,5 +1,7 @@
 # Fraud engine
 
+Current engine 0.7.0 adds Hindi/Gujarati phrase rules, bounded signed rule packs and fixed educational guidance. The Phase 2 English algorithms and weights described below remain the default baseline. `analyze(input, { rulePack })` accepts a validated bounded pack; results add optional `rulePackVersion`, and per-call explicit weights take precedence over pack weights. Common pack/update types and verification functions are exported from the engine package. See [Phase 7 contracts, limits and fixtures](ADVANCED_FEATURES.md).
+
 Phase 2 provides `@scamshield/fraud-engine` version 0.2.0. It accepts English URL, message, email and job-offer requests and returns an `AnalysisResult`. The synchronous library uses bundled resources and targets Node.js 24 and browsers with WHATWG URL, Unicode normalization and secure-context crypto APIs. Phase 3 integrates it with the web scanners and verifies execution in desktop Edge. File scanners apply the engine to reviewed extracted content and attach processing limitations.
 
 ## API

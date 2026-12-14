@@ -11,8 +11,8 @@ android {
         applicationId = "ai.scamshield.android"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "0.5.0"
+        versionCode = 3
+        versionName = "0.7.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes { release { isMinifyEnabled = false } }
@@ -27,7 +27,7 @@ kotlin {
     compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
 }
 val syncSharedResources by tasks.registering(Sync::class) {
-    from("../../../resources") { include("fraud-rules/**", "schemas/**", "test-vectors/**", "ml/**", "models/**") }
+    from("../../../resources") { include("fraud-rules/**", "schemas/**", "test-vectors/**", "ml/**", "models/**", "translations/**", "updates/**") }
     into(layout.buildDirectory.dir("generated/sharedAssets"))
 }
 tasks.named("preBuild") { dependsOn(syncSharedResources) }

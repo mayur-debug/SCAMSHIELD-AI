@@ -1,5 +1,6 @@
 import type { AnalysisResult } from "@scamshield/shared-types";
 import { download } from "../lib/history";
+import { GuidanceAssistant } from "./guidance";
 export const riskLabels = {
   low: "Low",
   moderate: "Moderate",
@@ -100,6 +101,8 @@ export function Result({ result }: { result: AnalysisResult }) {
           {new Date(result.analyzedAt).toLocaleString()} · {result.id}
         </p>
       </details>
+      <p className="hint">Rule pack {result.rulePackVersion ?? "legacy"}</p>
+      <GuidanceAssistant key={result.id} result={result} />
     </section>
   );
 }

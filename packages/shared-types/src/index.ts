@@ -34,6 +34,7 @@ export interface AnalysisResult {
   recommendedActions: string[];
   analyzedAt: string;
   engineVersion: string;
+  rulePackVersion?: string;
   method: "rules" | "hybrid";
   modelVersion?: string;
   modelAssessment?: ModelAssessment;

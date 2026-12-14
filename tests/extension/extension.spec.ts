@@ -15,6 +15,7 @@ import {
   type ExtensionState,
 } from "../../apps/browser-extension/src/policy";
 import { analyze } from "../../packages/fraud-engine/src/index";
+import signedRules from "../../resources/test-vectors/signed-rules.v1.json";
 
 declare const chrome: {
   runtime: {
@@ -471,4 +472,89 @@ test("failed local writes are reported while URL analysis remains available", as
   )) as ExtensionState;
   expect(saved.scans).toEqual([]);
   expect(JSON.stringify(saved)).not.toContain("private-test-marker");
+});
+
+test("signed update import and restore change future URL scores and block replays", async ({
+  extensionContext: context,
+  extensionId,
+  popup,
+}) => {
+  const settings = await optionsPage(context, extensionId);
+  await settings.locator("#rule-file").setInputFiles({
+    name: "rules.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(signedRules)),
+  });
+  await expect(settings.locator("#rules-status")).toContainText(
+    "Verified rule update installed",
+  );
+  await expect(settings.locator("#rules-info")).toContainText("Pack 1.0.1");
+  await context.setOffline(true);
+  await scan(popup, "http://example.com?marker=private-phase7");
+  await expect(popup.locator("#result-title")).toContainText("6/100");
+  await expect(popup.locator("#result")).toContainText("Rule pack 1.0.1");
+  await settings.locator("#guidance-language").selectOption("gu");
+  await expect(settings.locator("#status")).toContainText(
+    "Guidance language saved",
+  );
+  await scan(popup, "http://example.com");
+  await expect(
+    popup.getByRole("heading", { name: "ઓફલાઇન સુરક્ષા માર્ગદર્શન" }),
+  ).toBeVisible();
+  await popup.screenshot({
+    path: test.info().outputPath("gujarati-guidance.png"),
+    fullPage: true,
+  });
+  await settings
+    .getByRole("button", { name: "Restore bundled rules", exact: true })
+    .click();
+  await expect(settings.locator("#rules-status")).toContainText(
+    "Older releases remain blocked",
+  );
+  await settings.locator("#rule-file").setInputFiles({
+    name: "rules.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(signedRules)),
+  });
+  await expect(settings.locator("#rules-status")).toContainText("rejected");
+  await scan(popup, "http://example.com");
+  await expect(popup.locator("#result-title")).toContainText("5/100");
+  expect(
+    JSON.stringify(await popup.evaluate(() => chrome.storage.local.get(null))),
+  ).not.toContain("private-phase7");
+});
+
+test("invalid and oversized rule files keep defaults; reset clears rule metadata", async ({
+  extensionContext: context,
+  extensionId,
+  popup,
+}) => {
+  const settings = await optionsPage(context, extensionId);
+  await settings.locator("#rule-file").setInputFiles({
+    name: "bad.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(
+      JSON.stringify({ ...signedRules, sha256: "0".repeat(64) }),
+    ),
+  });
+  await expect(settings.locator("#rules-status")).toContainText("rejected");
+  await settings.locator("#rule-file").setInputFiles({
+    name: "big.json",
+    mimeType: "application/json",
+    buffer: Buffer.alloc(128 * 1024 + 1, 32),
+  });
+  await expect(settings.locator("#rules-status")).toContainText("128 KiB");
+  await settings.locator("#rule-file").setInputFiles({
+    name: "rules.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(signedRules)),
+  });
+  await expect(settings.locator("#rules-info")).toContainText("Pack 1.0.1");
+  await settings
+    .getByRole("button", { name: "Reset local data", exact: true })
+    .click();
+  await settings.getByRole("button", { name: "Delete", exact: true }).click();
+  await expect(settings.locator("#rules-info")).toContainText("sequence 0");
+  await scan(popup, "http://example.com");
+  await expect(popup.locator("#result-title")).toContainText("5/100");
 });

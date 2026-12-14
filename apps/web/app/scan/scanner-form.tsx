@@ -14,6 +14,7 @@ import { saveResult, clearEvent, useHistory } from "../history-store";
 import { extractFile } from "../../lib/extract-file";
 import type { ExtractedFile, FileKind } from "../../lib/file-types";
 import { inspectQr, type QrPayload } from "../../lib/qr-payload";
+import { loadRules } from "../../lib/rules-store";
 
 interface Fields {
   content: string;
@@ -132,9 +133,20 @@ export function ScannerForm({ type }: { type: ScanType }) {
           ? { replyTo: fields.replyTo }
           : {}),
       };
-      let analysis = analyze(input);
+      const activeRules = await loadRules();
+      if (abort.signal.aborted) return;
+      let analysis = analyze(input, { rulePack: activeRules.pack });
+      if (activeRules.sequence === null)
+        analysis.limitations.push(activeRules.status);
       const task = modelTaskFor(sourceType);
-      if (modelEnabled && task) {
+      const unsupportedModelLanguage =
+        task === "sms-spam" &&
+        /[\u0900-\u097f\u0a80-\u0aff]/u.test(fields.content);
+      if (modelEnabled && unsupportedModelLanguage)
+        analysis.limitations.push(
+          "The optional SMS model was not run for Hindi/Gujarati script; multilingual phrase rules were used.",
+        );
+      if (modelEnabled && task && !unsupportedModelLanguage) {
         setStatus("Running local ML assessment…");
         const { addLocalAssessment } = await import("../../lib/local-model");
         if (abort.signal.aborted) return;
@@ -189,7 +201,11 @@ export function ScannerForm({ type }: { type: ScanType }) {
         noValidate
       >
         <h2>{isFile ? "Choose a local file" : "Analyze content"}</h2>
-        <p>Processing stays on this device. English rules are used.</p>
+        <p>
+          Processing stays on this device. English rules and initial
+          Hindi/Gujarati phrase rules are used. Regional accuracy has not been
+          measured.
+        </p>
         {type !== "email" && type !== "job-offer" && (
           <>
             <label className="checkbox-label">

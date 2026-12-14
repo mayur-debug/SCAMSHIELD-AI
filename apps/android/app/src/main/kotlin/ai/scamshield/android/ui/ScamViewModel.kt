@@ -19,12 +19,14 @@ data class ScanUiState(
     val limitations: List<String> = emptyList(), val result: AnalysisResult? = null,
     val processing: Boolean = false, val cameraOpen: Boolean = false, val message: String = "",
     val error: String? = null, val local: LocalState = LocalState(), val sharedNonce: Int = 0,
-    val modelEnabled: Boolean = false
+    val modelEnabled: Boolean = false,
+    val ruleStatus: String = "Bundled rules active."
 )
 val scanNames = linkedMapOf("url" to "URL", "message" to "Message", "email" to "Email", "job-offer" to "Job offer", "screenshot" to "Screenshot", "qr" to "QR code", "pdf" to "PDF")
 class ScamViewModel(application: Application) : AndroidViewModel(application) {
     private val app = application as ScamApplication
     val engine = app.engine
+    val guidance = app.guidance
     private val repository = app.repository
     private val files = app.fileProcessor
     private val mutableState = MutableStateFlow(ScanUiState())
@@ -36,7 +38,7 @@ class ScamViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch { repository.state.collect { local -> mutableState.update { it.copy(local = local) } } }
         refresh()
     }
-    fun refresh() { viewModelScope.launch { runCatching { repository.refresh() } } }
+    fun refresh() { viewModelScope.launch { runCatching { repository.refresh(); val rules = app.ruleRepository.active(); mutableState.update { it.copy(ruleStatus="${rules.status} Pack ${rules.pack.version} · sequence ${rules.sequence ?: "unavailable"}") } } } }
     fun content(value: String) { if (value.length <= if (state.value.type in listOf("url", "qr")) 8192 else 20000) mutableState.update { it.copy(content = value, result = null) } }
     fun sender(value: String) { if (value.length <= 320) mutableState.update { it.copy(sender = value) } }
     fun reply(value: String) { if (value.length <= 320) mutableState.update { it.copy(replyTo = value) } }
@@ -91,8 +93,12 @@ class ScamViewModel(application: Application) : AndroidViewModel(application) {
                 val source = if (input.type == "qr") {
                     if (Regex("""^(?:https?://|www\.)""", RegexOption.IGNORE_CASE).containsMatchIn(input.content)) "url" else "message"
                 } else if (input.type in listOf("pdf", "screenshot")) input.context else input.type
-                var analysis = withContext(Dispatchers.Default) { engine.analyze(source, input.content, input.sender.takeIf { input.type == "email" && it.isNotBlank() }, input.replyTo.takeIf { input.type == "email" && it.isNotBlank() }) }
-                if (input.modelEnabled && modelTaskFor(source) != null) {
+                val rules = app.ruleRepository.active()
+                var analysis = withContext(Dispatchers.Default) { engine.analyze(source, input.content, input.sender.takeIf { input.type == "email" && it.isNotBlank() }, input.replyTo.takeIf { input.type == "email" && it.isNotBlank() }, rules.pack) }
+                if (rules.sequence == null) analysis = analysis.copy(limitations=analysis.limitations+rules.status)
+                val unsupportedModelLanguage = modelTaskFor(source) == "sms-spam" && Regex("[\u0900-\u097f\u0a80-\u0aff]").containsMatchIn(input.content)
+                if (input.modelEnabled && unsupportedModelLanguage) analysis = analysis.copy(limitations=analysis.limitations+"The optional SMS model was not run for Hindi/Gujarati script; multilingual phrase rules were used.")
+                if (input.modelEnabled && modelTaskFor(source) != null && !unsupportedModelLanguage) {
                     analysis = try {
                         val assessment = withTimeout(10000) { app.localModels.assess(modelTaskFor(source)!!, input.content) }
                         withModelAssessment(analysis, assessment, app.localModels.manifest.modelVersion)
@@ -135,12 +141,15 @@ class ScamViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
     fun settings(enabled: Boolean, days: Int, theme: String) = dataAction { repository.configure(enabled, days, theme) }
+    fun language(code: String) = dataAction { repository.language(code) }
+    fun importRules(uri: Uri) = dataAction { app.ruleRepository.import(files.readUri(uri,MAX_RULE_FILE_BYTES)); refresh() }
+    fun restoreRules() = dataAction { app.ruleRepository.restore(); refresh() }
     fun delete(id: String) = dataAction { repository.delete(id) }
     fun clearHistory() = dataAction { repository.clearHistory() }
     fun clearAll() {
         val pending = operation
         clear()
-        dataAction { pending?.cancelAndJoin(); repository.clearAll(); files.clearTemporary() }
+        dataAction { pending?.cancelAndJoin(); app.ruleRepository.clear(); repository.clearAll(); files.clearTemporary(); refresh() }
     }
     fun import(uri: Uri) = dataAction { repository.import(app.fileProcessor.readUri(uri, 256 * 1024)) }
     fun export(uri: Uri, csv: Boolean, result: Boolean = false) = dataAction {

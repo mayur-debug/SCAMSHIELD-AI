@@ -1,5 +1,7 @@
 # Browser extension — Phase 6
 
+Phase 7 updates the extension to 0.7.0/engine 0.7.0 with manual signed-rule import/restore and three-language offline guidance. Permissions remain `activeTab` and `storage`. It still scans URLs only. The Phase 6 description below is the earlier checkpoint; see [current advanced features](ADVANCED_FEATURES.md) for active rule-pack provenance, key management and update limits.
+
 The Manifest V3 extension lives in `apps/browser-extension`. Version 0.6.0 runs the shared TypeScript URL rules (engine 0.2.0) entirely offline. It needs no web preview server, account or API key. The optional Phase 5 ONNX models and document scanners remain in the web/Android apps.
 
 ## Build and open it whenever you want

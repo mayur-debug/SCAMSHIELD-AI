@@ -22,7 +22,8 @@ data class AnalysisResult(
     val method: String = "rules",
     val modelVersion: String? = null,
     val modelAssessment: ModelAssessment? = null,
-    val limitations: List<String>
+    val limitations: List<String>,
+    val rulePackVersion: String? = null
 )
 
 @Serializable

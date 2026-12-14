@@ -6,9 +6,10 @@ import java.time.Instant
 import java.time.temporal.ChronoUnit
 import java.util.UUID
 
-class FraudEngine(val spec: RuleSpec, toAscii: (String) -> String) {
+class FraudEngine(val spec: RuleSpec, val bundledPack: RulePack? = null, toAscii: (String) -> String) {
     private val urls = UrlAnalyzer(spec, toAscii)
     private val texts = TextAnalyzer(spec, urls)
+    private val multilingual = bundledPack?.let(::MultilingualAnalyzer)
     init {
         require(spec.indicatorOrder.toSet() == spec.indicators.keys && spec.indicatorOrder.size == spec.indicators.size)
         require(spec.riskBands.last().maxScore == 100 && spec.riskBands.map { it.maxScore } == spec.riskBands.map { it.maxScore }.sorted())
@@ -17,16 +18,18 @@ class FraudEngine(val spec: RuleSpec, toAscii: (String) -> String) {
     }
     fun category(score: Int): String = spec.riskBands.first { score <= it.maxScore }.category
 
-    fun analyze(type: String, content: String, sender: String? = null, replyTo: String? = null): AnalysisResult =
+    fun analyze(type: String, content: String, sender: String? = null, replyTo: String? = null, rulePack: RulePack? = bundledPack): AnalysisResult =
         analyze(buildJsonObject {
             put("scanType", type); put("content", content)
             if (sender != null) put("sender", sender)
             if (replyTo != null) put("replyTo", replyTo)
-        })
+        }, rulePack = rulePack)
 
-    fun analyze(value: JsonElement, weights: Map<String, Int> = emptyMap()): AnalysisResult {
+    fun analyze(value: JsonElement, weights: Map<String, Int> = emptyMap(), rulePack: RulePack? = bundledPack): AnalysisResult {
         val input = readInput(value, spec.limits)
         if (weights.any { (id, weight) -> id !in spec.indicators || weight !in 0..100 }) throw InputException("INVALID_WEIGHTS")
+        val effectiveWeights = (rulePack?.weights ?: emptyMap()) + weights
+        if (effectiveWeights.any { (id,weight) -> id !in spec.indicators || weight !in 0..100 }) throw InputException("INVALID_WEIGHTS")
         val ids = mutableListOf<String>()
         val limitations = mutableListOf(
             "Rule-based analysis only. No machine-learning model was used.",
@@ -42,7 +45,8 @@ class FraudEngine(val spec: RuleSpec, toAscii: (String) -> String) {
             val assessment = texts.assess(input)
             ids += assessment.ids
             limitations += assessment.limitations
-            limitations += "English patterns and simple negation handling can miss context, obfuscation and other languages. Only HTTP(S) and www-prefixed links are extracted from text."
+            if (rulePack != null) ids += (if (rulePack === bundledPack) multilingual!! else MultilingualAnalyzer(rulePack)).assess(input.content,input.scanType)
+            limitations += "English, Hindi and Gujarati phrase rules are limited, uncalibrated baselines. Negation, mixed language, transliteration, dialect and context can be missed. Only HTTP(S) and www-prefixed links are extracted from text."
         }
         if (input.scanType == "email") {
             val sender = input.sender?.let { parseMailbox(it, spec.limits) }
@@ -56,13 +60,13 @@ class FraudEngine(val spec: RuleSpec, toAscii: (String) -> String) {
         val selected = spec.indicatorOrder.filter { it in ids }
         val indicators = selected.map { id ->
             val definition = spec.indicators.getValue(id)
-            Indicator(id, definition.severity, definition.explanation, weights[id] ?: definition.weight)
+            Indicator(id, definition.severity, definition.explanation, effectiveWeights[id] ?: definition.weight)
         }
         val score = indicators.sumOf { it.weight }.coerceAtMost(100)
         val actions = selected.map { spec.indicators.getValue(it).action }.distinct().map { spec.actions.getValue(it) }
         return AnalysisResult(
             UUID.randomUUID().toString(), input.scanType, score, category(score), indicators, actions,
-            Instant.now().truncatedTo(ChronoUnit.MILLIS).toString(), spec.version, limitations = limitations.distinct()
+            Instant.now().truncatedTo(ChronoUnit.MILLIS).toString(), spec.version, limitations = limitations.distinct(), rulePackVersion = rulePack?.version
         )
     }
 }
